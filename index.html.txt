@@ -1,0 +1,3094 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Leilão de Fim de Ano em Família</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-deep: #070B19;
+            --bg-mid: #0F172A;
+            --gold-light: #F5DFA0;
+            --gold-mid: #E8C67D;
+            --gold-dark: #C99B3B;
+            --ruby: #E11D48;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at 50% 0%, #151E38 0%, #0A0F24 45%, #070B19 100%);
+            color: #F8FAFC;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        button {
+            touch-action: manipulation;
+        }
+
+        .font-display {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Partículas sutis douradas no fundo (sempre pointer-events: none) */
+        .gold-particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                radial-gradient(2px 2px at 12% 20%, rgba(232, 198, 125, 0.35), transparent),
+                radial-gradient(1.5px 1.5px at 34% 72%, rgba(245, 223, 160, 0.25), transparent),
+                radial-gradient(2px 2px at 68% 18%, rgba(232, 198, 125, 0.3), transparent),
+                radial-gradient(1.5px 1.5px at 85% 60%, rgba(245, 223, 160, 0.28), transparent),
+                radial-gradient(2px 2px at 48% 42%, rgba(201, 155, 59, 0.22), transparent),
+                radial-gradient(1.5px 1.5px at 22% 88%, rgba(232, 198, 125, 0.25), transparent),
+                radial-gradient(2px 2px at 90% 85%, rgba(245, 223, 160, 0.3), transparent);
+            animation: floatParticles 16s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatParticles {
+            0% { transform: translateY(0px) scale(1); opacity: 0.7; }
+            100% { transform: translateY(-14px) scale(1.03); opacity: 1; }
+        }
+
+        /* Glassmorphism de Gala */
+        .glass-card {
+            background: linear-gradient(160deg, rgba(20, 28, 52, 0.88) 0%, rgba(10, 15, 34, 0.94) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(232, 198, 125, 0.28);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 245, 209, 0.08);
+        }
+
+        /* Texto Dourado Metálico */
+        .text-gold-gradient {
+            background: linear-gradient(180deg, #FFF5D1 0%, #E8C67D 52%, #C99B3B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Botão Metálico Dourado */
+        .btn-gold {
+            background: linear-gradient(180deg, #F5DFA0 0%, #D9AE52 55%, #B88628 100%);
+            color: #161004;
+            box-shadow: 0 8px 24px rgba(201, 155, 59, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+        }
+        .btn-gold:hover:not(:disabled) {
+            filter: brightness(1.07);
+            box-shadow: 0 10px 28px rgba(232, 198, 125, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        }
+        .btn-gold:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+        .btn-gold:disabled {
+            background: linear-gradient(180deg, #273049 0%, #1A2136 100%);
+            color: #64748B;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        /* Cortinas do Palco */
+        .curtain-left {
+            background: linear-gradient(90deg, #2A0814 0%, #4C0D22 50%, #1C050D 100%);
+            box-shadow: inset -8px 0 20px rgba(0, 0, 0, 0.7);
+        }
+        .curtain-right {
+            background: linear-gradient(270deg, #2A0814 0%, #4C0D22 50%, #1C050D 100%);
+            box-shadow: inset 8px 0 20px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Holofote Dourado */
+        .stage-spotlight {
+            background: radial-gradient(ellipse 65% 55% at 50% 0%, rgba(232, 198, 125, 0.22) 0%, rgba(232, 198, 125, 0.05) 55%, transparent 100%);
+        }
+
+        /* Caixa Misteriosa */
+        .mystery-box {
+            background: linear-gradient(145deg, #2A2010 0%, #17120A 55%, #0D0B07 100%);
+            border: 2px solid #E8C67D;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), 0 0 28px rgba(232, 198, 125, 0.22), inset 0 0 16px rgba(232, 198, 125, 0.14);
+        }
+
+        @keyframes floatBox {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        .animate-float-box {
+            animation: floatBox 3.2s ease-in-out infinite;
+        }
+
+        @keyframes surpriseOpen {
+            0% { transform: scale(0.85) rotate(-4deg); }
+            45% { transform: scale(1.12) rotate(4deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        .animate-surprise-open {
+            animation: surpriseOpen 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Animação do Martelo Batendo */
+        @keyframes gavelStrike {
+            0%   { transform: rotate(-42deg) translateY(-10px); }
+            25%  { transform: rotate(12deg) translateY(4px); }
+            42%  { transform: rotate(-28deg) translateY(-6px); }
+            62%  { transform: rotate(12deg) translateY(4px); }
+            78%  { transform: rotate(-16deg) translateY(-3px); }
+            100% { transform: rotate(10deg) translateY(4px); }
+        }
+        .animate-gavel {
+            transform-origin: 78% 78%;
+            animation: gavelStrike 1.15s cubic-bezier(0.3, 0.8, 0.4, 1) forwards;
+        }
+
+        @keyframes impactRing {
+            0%   { transform: scale(0.4); opacity: 0.95; }
+            100% { transform: scale(2.2); opacity: 0; }
+        }
+        .animate-impact-ring {
+            animation: impactRing 0.85s ease-out infinite;
+        }
+
+        /* Plaquinha de Lance */
+        @keyframes paddlePop {
+            0%   { transform: translateY(10px) scale(0.75); opacity: 0; }
+            70%  { transform: translateY(-3px) scale(1.06); opacity: 1; }
+            100% { transform: translateY(0px) scale(1); opacity: 1; }
+        }
+        .animate-paddle {
+            animation: paddlePop 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Cartas de Poder viradas para baixo */
+        .power-card-back {
+            background: linear-gradient(145deg, #1B2444 0%, #0D1329 60%, #1F180A 100%);
+            border: 1.5px solid rgba(232, 198, 125, 0.48);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), inset 0 0 18px rgba(232, 198, 125, 0.12);
+            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+        .power-card-back:hover:not(:disabled) {
+            transform: translateY(-4px) scale(1.02);
+            border-color: #F5DFA0;
+            box-shadow: 0 14px 30px rgba(232, 198, 125, 0.3);
+        }
+
+        /* Confetes */
+        .confetti-piece {
+            position: fixed;
+            top: -12px;
+            z-index: 70;
+            pointer-events: none;
+            animation: confettiFall linear forwards;
+        }
+        @keyframes confettiFall {
+            0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(680deg); opacity: 0; }
+        }
+
+        /* Pulso de urgência nos últimos 3 segundos */
+        @keyframes rubyPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.55); }
+            50%      { box-shadow: 0 0 0 10px rgba(225, 29, 72, 0); }
+        }
+        .timer-urgent {
+            animation: rubyPulse 0.7s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="relative selection:bg-[#E8C67D]/30 selection:text-white">
+    <div class="gold-particles"></div>
+
+    <!-- ========================================== -->
+    <!-- TOAST DE NOTIFICAÇÕES (NUNCA USA ALERT)    -->
+    <!-- ========================================== -->
+    <div id="toast-container" class="fixed top-3 left-1/2 -translate-x-1/2 z-[80] w-[92%] max-w-md flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ========================================== -->
+    <!-- TELA 1: LOBBY / CADASTRO (CARREGA NA HORA) -->
+    <!-- ========================================== -->
+    <main id="screen-lobby" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-6">
+        <div class="w-full max-w-md glass-card rounded-3xl p-5 sm:p-7">
+            <!-- Cabeçalho de Gala -->
+            <div class="text-center mb-5">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8C67D]/12 border border-[#E8C67D]/35 text-[#F5DFA0] text-[10px] font-bold uppercase tracking-[0.2em] mb-2">
+                    <span>✦</span> Gala de Fim de Ano <span>✦</span>
+                </div>
+                <h1 class="font-display text-3xl sm:text-4xl font-black text-gold-gradient leading-tight">
+                    Leilão em Família
+                </h1>
+                <p class="text-xs text-slate-300 mt-1">
+                    500 moedas, 6 cartas secretas e lances ao vivo no celular
+                </p>
+
+                <!-- Status discreto do servidor -->
+                <div class="mt-2.5 inline-flex items-center gap-2 bg-[#070B19]/70 border border-white/10 rounded-full px-3 py-1">
+                    <span id="server-status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span id="server-status-text" class="text-[11px] font-semibold text-slate-300">Conectando ao modo online...</span>
+                    <button id="btn-retry-server" type="button" class="hidden text-[10px] font-bold text-[#F5DFA0] underline ml-1">
+                        Reconectar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Preview Grande e Centralizado do Avatar -->
+            <div class="flex flex-col items-center mb-4">
+                <div id="lobby-avatar-preview" class="mb-2"></div>
+                <span class="text-[10px] uppercase tracking-[0.18em] text-[#E8C67D]/85 font-bold">
+                    Prévia do seu Perfil
+                </span>
+            </div>
+
+            <!-- Campo Nome/Apelido -->
+            <div class="mb-3.5">
+                <label for="input-player-name" class="block text-[11px] font-bold uppercase tracking-[0.15em] text-[#E8C67D] mb-1.5">
+                    Seu Nome ou Apelido
+                </label>
+                <input
+                    id="input-player-name"
+                    type="text"
+                    maxlength="16"
+                    placeholder="Ex.: Carol, Tio João, Vó Maria..."
+                    class="w-full bg-[#070B19]/85 border border-[#E8C67D]/35 focus:border-[#F5DFA0] rounded-2xl px-4 py-3 text-sm sm:text-base text-white placeholder-slate-500 outline-none transition"
+                >
+            </div>
+
+            <!-- Seletor Interativo de Avatar (Emojis, Foto, Formato e Cor) -->
+            <div class="mb-4 bg-[#070B19]/75 border border-[#E8C67D]/25 rounded-2xl p-3.5 space-y-3">
+                <!-- Ícones / Emojis + Botão Foto -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-300">Ícone ou Foto</span>
+                        <div class="flex items-center gap-1.5">
+                            <input id="input-avatar-photo" type="file" accept="image/*" class="hidden">
+                            <button
+                                id="btn-upload-photo"
+                                type="button"
+                                class="px-2.5 py-1 rounded-lg bg-[#E8C67D]/15 hover:bg-[#E8C67D]/25 border border-[#E8C67D]/45 text-[11px] font-bold text-[#F5DFA0] active:scale-95 transition"
+                            >
+                                📷 Foto
+                            </button>
+                            <button
+                                id="btn-clear-photo"
+                                type="button"
+                                class="hidden px-2 py-1 rounded-lg bg-rose-950/70 hover:bg-rose-900/80 border border-rose-500/40 text-[10px] font-bold text-rose-200 active:scale-95 transition"
+                            >
+                                Usar Emoji
+                            </button>
+                        </div>
+                    </div>
+                    <div id="avatar-emoji-grid" class="grid grid-cols-8 gap-1.5"></div>
+                </div>
+
+                <!-- Formato e Cor de Gala -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2.5 border-t border-white/10">
+                    <div>
+                        <div class="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-300 mb-2">Formato</div>
+                        <div id="avatar-shape-grid" class="flex items-center gap-2"></div>
+                    </div>
+                    <div>
+                        <div class="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-300 mb-2">Cor de Gala</div>
+                        <div id="avatar-color-grid" class="flex items-center gap-2 flex-wrap"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botão em destaque: Modo Teste Local (100% Offline) -->
+            <button
+                id="btn-local-test"
+                type="button"
+                class="w-full btn-gold font-extrabold text-sm sm:text-base py-3.5 px-5 rounded-2xl tracking-wide mb-4 flex items-center justify-center gap-2"
+            >
+                <span>🎭</span>
+                <span>Modo Teste Local (Solo com 5 Bots)</span>
+            </button>
+
+            <div class="flex items-center gap-3 my-3.5">
+                <div class="h-px flex-1 bg-white/10"></div>
+                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">Multiplayer nos Celulares</span>
+                <div class="h-px flex-1 bg-white/10"></div>
+            </div>
+
+            <!-- Campo Senha da Família (obrigatório para o Modo Online) -->
+            <div class="mb-3">
+                <label for="input-family-password" class="block text-[11px] font-bold uppercase tracking-[0.15em] text-[#E8C67D] mb-1.5">
+                    🔒 Senha da Família
+                </label>
+                <div class="relative">
+                    <input
+                        id="input-family-password"
+                        type="password"
+                        maxlength="24"
+                        autocomplete="off"
+                        placeholder="Digite a senha combinada (ex.: 2027)"
+                        class="w-full bg-[#070B19]/85 border border-[#E8C67D]/35 focus:border-[#F5DFA0] rounded-2xl pl-4 pr-12 py-3 text-sm text-white placeholder-slate-500 outline-none transition"
+                    >
+                    <button
+                        id="btn-toggle-password"
+                        type="button"
+                        aria-label="Mostrar ou ocultar senha"
+                        title="Mostrar/Ocultar senha"
+                        class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-xl bg-white/[0.06] hover:bg-white/[0.14] text-slate-300 flex items-center justify-center text-sm active:scale-95 transition"
+                    >
+                        👁️
+                    </button>
+                </div>
+            </div>
+
+            <!-- Criar Sala Online -->
+            <button
+                id="btn-create-room"
+                type="button"
+                class="w-full bg-white/[0.06] hover:bg-white/[0.11] border border-[#E8C67D]/40 text-[#FFF5D1] font-bold text-sm py-3.5 px-4 rounded-2xl transition active:scale-[0.98] mb-3 flex items-center justify-center gap-2 disabled:opacity-45 disabled:cursor-not-allowed"
+            >
+                <span>👑</span>
+                <span>Criar Nova Sala (Sou o Leiloeiro)</span>
+            </button>
+
+            <!-- Entrar em Sala com Código -->
+            <div class="flex gap-2">
+                <input
+                    id="input-room-code"
+                    type="text"
+                    maxlength="4"
+                    placeholder="CÓDIGO"
+                    class="w-32 bg-[#070B19]/85 border border-[#E8C67D]/35 focus:border-[#F5DFA0] rounded-2xl px-3 py-3 text-center font-extrabold tracking-[0.22em] uppercase text-sm text-[#F5DFA0] placeholder-slate-500 outline-none"
+                >
+                <button
+                    id="btn-join-room"
+                    type="button"
+                    class="flex-1 bg-indigo-600/80 hover:bg-indigo-500 border border-indigo-400/40 text-white font-bold text-sm py-3 px-4 rounded-2xl transition active:scale-[0.98] disabled:opacity-45 disabled:cursor-not-allowed"
+                >
+                    Entrar na Sala
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- TELA 2: SALA DO LEILÃO                     -->
+    <!-- ========================================== -->
+    <div id="screen-game" class="hidden relative z-10 max-w-2xl mx-auto pb-8">
+        <!-- Barra Superior -->
+        <header class="sticky top-0 z-30 bg-[#070B19]/90 backdrop-blur-md border-b border-[#E8C67D]/20 px-3 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <button id="btn-copy-code" type="button" title="Copiar código da sala" class="flex items-center gap-1.5 bg-[#E8C67D]/12 hover:bg-[#E8C67D]/20 border border-[#E8C67D]/35 rounded-xl px-2.5 py-1.5 active:scale-95 transition">
+                    <span class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Sala</span>
+                    <span id="display-room-code" class="font-extrabold text-xs sm:text-sm tracking-[0.16em] text-[#F5DFA0]">----</span>
+                    <span class="text-xs">📋</span>
+                </button>
+
+                <div class="flex items-center gap-1.5 bg-white/[0.05] border border-white/10 rounded-xl px-3 py-1.5">
+                    <span id="display-round-badge" class="text-xs font-extrabold text-white tracking-wide">Sorteio</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+                <button id="btn-test-voice" type="button" title="Testar som e voz do leiloeiro" class="h-9 px-2.5 rounded-xl bg-[#E8C67D]/12 hover:bg-[#E8C67D]/22 border border-[#E8C67D]/35 text-[11px] font-bold text-[#F5DFA0] flex items-center justify-center gap-1 active:scale-95 transition">
+                    <span>🗣️</span>
+                    <span class="hidden sm:inline">Testar Voz</span>
+                </button>
+                <button id="btn-toggle-sound" type="button" aria-label="Alternar som e voz" class="h-9 px-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 flex items-center justify-center gap-1 text-xs font-bold text-slate-200 active:scale-95 transition">
+                    <span>🔊</span>
+                    <span class="hidden sm:inline">Som ON</span>
+                </button>
+                <button id="btn-open-history" type="button" class="px-2.5 h-9 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-bold text-slate-200 active:scale-95 transition">
+                    📜
+                </button>
+                <button id="btn-leave-room" type="button" class="px-2.5 h-9 rounded-xl bg-rose-950/60 hover:bg-rose-900/70 border border-rose-500/30 text-xs font-bold text-rose-200 active:scale-95 transition">
+                    Sair
+                </button>
+            </div>
+        </header>
+
+        <!-- ====================================== -->
+        <!-- FASE PRÉ-LEILÃO: 6 CARTAS DE PODER     -->
+        <!-- ====================================== -->
+        <section id="drafting-section" class="hidden mx-2.5 mt-3 glass-card rounded-3xl p-4 sm:p-6 border-[#F5DFA0]/40">
+            <div class="text-center mb-4">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8C67D]/15 border border-[#F5DFA0]/35 text-[#F5DFA0] text-[10px] font-bold uppercase tracking-[0.2em] mb-2">
+                    <span>✦</span> Dinâmica Pré-Leilão <span>✦</span>
+                </div>
+                <h2 class="font-display text-2xl sm:text-3xl font-black text-gold-gradient">Escolha sua Carta de Poder</h2>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                    Toque em uma carta virada para baixo. Apenas você verá o seu poder secreto!
+                </p>
+            </div>
+
+            <!-- Grade 3x2 das 6 Cartas -->
+            <div id="draft-cards-grid" class="grid grid-cols-3 gap-2.5 sm:gap-3.5 mb-4"></div>
+
+            <!-- Preview da Carta Escolhida -->
+            <div id="my-drafted-card-preview" class="hidden bg-gradient-to-r from-[#E8C67D]/20 via-[#0F172A]/90 to-[#E8C67D]/20 border border-[#F5DFA0]/60 rounded-2xl p-3.5 flex items-center gap-3 mb-4">
+                <div id="draft-preview-icon" class="w-12 h-12 rounded-2xl bg-[#E8C67D]/20 border border-[#F5DFA0]/50 flex items-center justify-center text-2xl shrink-0">🎟️</div>
+                <div class="min-w-0 flex-1">
+                    <div class="text-[10px] uppercase tracking-[0.16em] text-[#F5DFA0] font-bold">Seu Poder Secreto (Uso Único)</div>
+                    <div id="draft-preview-name" class="font-display text-lg font-bold text-white leading-tight">---</div>
+                    <div id="draft-preview-desc" class="text-xs text-slate-300 mt-0.5 leading-snug">---</div>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center gap-2.5">
+                <div id="drafting-progress-text" class="text-xs text-slate-300 font-semibold text-center">
+                    Aguardando os participantes escolherem...
+                </div>
+                <button id="btn-start-auction-after-draft" type="button" class="hidden w-full btn-gold font-extrabold text-sm sm:text-base py-3.5 px-5 rounded-2xl tracking-wide">
+                    🎬 Começar Leilão
+                </button>
+            </div>
+        </section>
+
+        <!-- ====================================== -->
+        <!-- PALCO TEATRAL DE GALA                  -->
+        <!-- ====================================== -->
+        <section id="stage-section" class="relative mx-2.5 mt-3 rounded-3xl overflow-hidden border border-[#E8C67D]/30 bg-gradient-to-b from-[#141D38] via-[#0D1429] to-[#070B19] shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
+            <!-- Cortinas Laterais -->
+            <div class="curtain-left absolute top-0 bottom-0 left-0 w-5 sm:w-8 z-10 pointer-events-none"></div>
+            <div class="curtain-right absolute top-0 bottom-0 right-0 w-5 sm:w-8 z-10 pointer-events-none"></div>
+            <!-- Holofote -->
+            <div class="stage-spotlight absolute inset-0 pointer-events-none z-0"></div>
+
+            <div class="relative z-20 px-7 sm:px-12 pt-4 pb-5 flex flex-col items-center text-center min-h-[250px] justify-between">
+                <!-- Pill de Status da Rodada -->
+                <div id="stage-status-pill" class="text-[11px] font-bold uppercase tracking-[0.15em] px-3.5 py-1 rounded-full bg-white/[0.06] border border-white/10 text-slate-200">
+                    Rodada aberta — dê seu lance!
+                </div>
+
+                <!-- Banner de Poder Ativado na Rodada -->
+                <div id="stage-power-banner" class="hidden w-full mt-2 bg-gradient-to-r from-[#E8C67D]/25 via-[#F5DFA0]/20 to-[#E8C67D]/25 border border-[#F5DFA0]/60 rounded-xl px-3 py-1.5 text-xs font-bold text-[#FFF5D1] shadow-lg flex items-center justify-center gap-1.5">
+                    <span id="stage-power-banner-icon">⚡</span>
+                    <span id="stage-power-banner-text">Poder ativado!</span>
+                </div>
+
+                <!-- Revelação Secreta do Olho Mágico (apenas para quem ativou) -->
+                <div id="stage-secret-eye-box" class="hidden w-full mt-1.5 bg-indigo-950/90 border border-indigo-400/60 rounded-xl px-3 py-2 text-xs text-indigo-100 font-semibold">
+                    👁️ <span class="text-indigo-300 uppercase tracking-wider text-[10px] font-bold">Olho Mágico (Só você vê):</span>
+                    <span id="stage-secret-eye-text" class="block mt-0.5 text-sm font-bold text-white"></span>
+                </div>
+
+                <!-- Centro do Palco: Caixa Misteriosa + Info de Lance / Martelo -->
+                <div class="w-full my-3 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+                    <!-- Caixa Misteriosa sobre Pedestal -->
+                    <div class="flex flex-col items-center shrink-0">
+                        <div id="mystery-box-el" class="mystery-box animate-float-box w-20 h-20 sm:w-24 sm:h-24 rounded-2xl flex items-center justify-center relative">
+                            <span id="mystery-box-symbol" class="font-display text-4xl sm:text-5xl font-black text-gold-gradient select-none">?</span>
+                        </div>
+                        <!-- Pedestal -->
+                        <div class="w-24 sm:w-28 h-2.5 bg-gradient-to-r from-[#78591C] via-[#F5DFA0] to-[#78591C] rounded-full mt-1.5 shadow-[0_6px_14px_rgba(0,0,0,0.8)]"></div>
+                        <div class="w-28 sm:w-32 h-2 bg-gradient-to-r from-[#1E293B] via-[#334155] to-[#1E293B] rounded-b-lg"></div>
+                    </div>
+
+                    <!-- Painel Dinâmico do Palco -->
+                    <div class="flex-1 w-full max-w-xs">
+                        <!-- Estado: Pré-Rodada 5 (Anúncio de Rodada Surpresa) -->
+                        <div id="stage-surprise-intro-panel" class="hidden space-y-2.5">
+                            <div class="bg-gradient-to-b from-[#E8C67D]/25 via-[#0F172A]/95 to-[#070B19]/95 border border-[#F5DFA0]/70 rounded-2xl px-4 py-3.5 shadow-[0_0_25px_rgba(232,198,125,0.25)]">
+                                <div class="text-[10px] uppercase tracking-[0.18em] text-[#F5DFA0] font-extrabold mb-1">
+                                    ✨ Rodada 5 — Rodada Surpresa! ✨
+                                </div>
+                                <p class="text-xs text-slate-200 leading-relaxed">
+                                    Nenhum prêmio físico nesta rodada! O mistério está dentro da caixa — todos podem participar!
+                                </p>
+                            </div>
+                            <button id="btn-open-surprise-round" type="button" class="hidden w-full btn-gold font-extrabold text-xs sm:text-sm py-3 px-4 rounded-xl tracking-wide">
+                                ✨ Abrir Lances da Rodada Surpresa
+                            </button>
+                            <div id="surprise-waiting-host" class="hidden text-[11px] font-semibold text-[#F5DFA0]/90">
+                                Aguardando o leiloeiro abrir os lances...
+                            </div>
+                        </div>
+
+                        <!-- Estado: Lances em Andamento -->
+                        <div id="stage-bidding-panel" class="space-y-2">
+                            <div class="bg-[#070B19]/75 border border-[#E8C67D]/30 rounded-2xl px-4 py-2.5">
+                                <div class="text-[10px] uppercase tracking-[0.16em] text-slate-400 font-bold">Maior Lance Atual</div>
+                                <div id="stage-bid-value" class="font-display text-3xl sm:text-4xl font-black text-gold-gradient tabular-nums leading-tight">
+                                    0 <span class="text-base font-sans font-bold text-[#E8C67D]">moedas</span>
+                                </div>
+                                <div class="flex items-center justify-center gap-2 mt-1">
+                                    <div id="stage-bidder-avatar" class="hidden shrink-0"></div>
+                                    <div id="stage-bidder-name" class="text-xs font-semibold text-slate-300 truncate">
+                                        Nenhum lance ainda
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Cronômetro -->
+                            <div id="timer-box" class="bg-[#070B19]/80 border border-white/10 rounded-2xl px-3.5 py-2 transition-colors">
+                                <div class="flex items-center justify-between text-xs font-bold mb-1">
+                                    <span id="timer-label" class="text-slate-400 uppercase tracking-wider text-[10px]">Cronômetro</span>
+                                    <span id="stage-timer-text" class="text-base sm:text-lg font-extrabold text-[#F5DFA0] tabular-nums">10.0s</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                    <div id="stage-timer-bar" class="h-full bg-gradient-to-r from-[#C99B3B] to-[#F5DFA0] rounded-full transition-all duration-100" style="width: 100%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Estado: Rodada Encerrada (Martelo + Vencedor) -->
+                        <div id="stage-revealed-panel" class="hidden space-y-2">
+                            <!-- Martelo SVG Animado -->
+                            <div class="relative flex flex-col items-center justify-center py-1">
+                                <div class="relative w-16 h-14 flex items-center justify-center">
+                                    <div id="gavel-impact-ring" class="absolute bottom-1 w-8 h-3 rounded-full border-2 border-[#F5DFA0] animate-impact-ring"></div>
+                                    <svg id="gavel-svg" class="w-14 h-14 animate-gavel drop-shadow-[0_6px_12px_rgba(0,0,0,0.7)]" viewBox="0 0 64 64" fill="none">
+                                        <rect x="26" y="10" width="24" height="14" rx="4" transform="rotate(32 26 10)" fill="#D9AE52" stroke="#FFF5D1" stroke-width="2"/>
+                                        <rect x="10" y="34" width="32" height="6" rx="3" transform="rotate(-32 10 34)" fill="#8B5A2B" stroke="#E8C67D" stroke-width="1.5"/>
+                                    </svg>
+                                </div>
+                                <div class="font-display text-lg sm:text-xl font-black tracking-wide text-gold-gradient uppercase">
+                                    Dou-lhe uma... VENDIDO!
+                                </div>
+                            </div>
+
+                            <!-- Card do Vencedor -->
+                            <div class="bg-[#070B19]/85 border border-[#F5DFA0]/50 rounded-2xl px-4 py-2.5">
+                                <div id="surprise-banner" class="hidden mb-1.5 py-1 px-2.5 rounded-xl bg-gradient-to-r from-amber-500/30 via-yellow-400/30 to-amber-500/30 border border-yellow-300/70 text-[11px] font-extrabold text-yellow-200">
+                                    🎉 PRÊMIO SURPRESA: +100 MOEDAS!
+                                </div>
+                                <div class="text-[10px] uppercase tracking-[0.16em] text-[#E8C67D] font-bold">Vencedor da Rodada</div>
+                                <div class="flex items-center justify-center gap-2 mt-1">
+                                    <div id="winner-avatar" class="hidden shrink-0"></div>
+                                    <div id="winner-name" class="font-display text-xl font-black text-white truncate">---</div>
+                                </div>
+                                <div id="winner-summary" class="text-xs text-slate-300 font-semibold mt-0.5">---</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================== -->
+        <!-- PARTICIPANTES (6 PERFIS)               -->
+        <!-- ====================================== -->
+        <section class="mx-2.5 mt-3.5">
+            <div class="flex items-center justify-between px-1 mb-2">
+                <h3 class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E8C67D]">Participantes (6 Perfis)</h3>
+                <span id="players-count-label" class="text-[11px] font-semibold text-slate-400">0/6 na sala</span>
+            </div>
+            <div id="chairs-grid" class="grid grid-cols-3 gap-2 sm:gap-2.5"></div>
+        </section>
+
+        <!-- ====================================== -->
+        <!-- PAINEL DO JOGADOR (CARTA + LANCES)     -->
+        <!-- ====================================== -->
+        <section id="player-controls-section" class="mx-2.5 mt-3.5 glass-card rounded-3xl p-4 sm:p-5">
+            <!-- Carta de Poder Secreta do Jogador -->
+            <button
+                id="btn-my-power-card"
+                type="button"
+                class="hidden w-full mb-3.5 text-left rounded-2xl p-3 border transition-all flex items-center gap-3"
+            >
+                <div id="my-card-icon" class="w-11 h-11 rounded-xl bg-[#E8C67D]/20 border border-[#F5DFA0]/45 flex items-center justify-center text-2xl shrink-0">🎟️</div>
+                <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="my-card-name" class="font-display text-sm sm:text-base font-bold text-[#F5DFA0] truncate">Carta de Poder</span>
+                        <span id="my-card-status-badge" class="text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full shrink-0">ATIVAR</span>
+                    </div>
+                    <p id="my-card-desc" class="text-[11px] text-slate-300 mt-0.5 leading-snug">Toque para ativar seu poder nesta rodada.</p>
+                </div>
+            </button>
+
+            <!-- Saldo do Jogador -->
+            <div class="flex items-center justify-between mb-3.5 pb-3 border-b border-white/10">
+                <div>
+                    <div class="text-[10px] uppercase tracking-[0.15em] text-slate-400 font-bold">Seu Saldo</div>
+                    <div class="flex items-baseline gap-1.5">
+                        <span class="text-lg">🪙</span>
+                        <span id="my-coins-display" class="font-display text-2xl sm:text-3xl font-black text-gold-gradient tabular-nums">500</span>
+                        <span class="text-xs font-semibold text-slate-400">moedas</span>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <div class="text-[10px] uppercase tracking-[0.15em] text-slate-400 font-bold">Seu Lance</div>
+                    <div id="selected-bid-display" class="font-display text-2xl sm:text-3xl font-black text-white tabular-nums">10</div>
+                </div>
+            </div>
+
+            <!-- Controles - / + / DAR LANCE -->
+            <div class="flex items-center gap-2.5">
+                <button
+                    id="btn-bid-minus"
+                    type="button"
+                    aria-label="Diminuir 10 moedas"
+                    class="w-14 h-14 rounded-2xl bg-white/[0.07] hover:bg-white/[0.14] border border-[#E8C67D]/35 text-2xl font-black text-[#F5DFA0] flex items-center justify-center active:scale-95 transition disabled:opacity-35 disabled:cursor-not-allowed"
+                >
+                    −
+                </button>
+
+                <button
+                    id="btn-place-bid"
+                    type="button"
+                    class="flex-1 h-14 btn-gold rounded-2xl font-extrabold text-sm sm:text-base tracking-wide flex items-center justify-center gap-2 px-3"
+                >
+                    <span id="btn-place-bid-text">DAR LANCE</span>
+                </button>
+
+                <button
+                    id="btn-bid-plus"
+                    type="button"
+                    aria-label="Aumentar 10 moedas"
+                    class="w-14 h-14 rounded-2xl bg-white/[0.07] hover:bg-white/[0.14] border border-[#E8C67D]/35 text-2xl font-black text-[#F5DFA0] flex items-center justify-center active:scale-95 transition disabled:opacity-35 disabled:cursor-not-allowed"
+                >
+                    +
+                </button>
+            </div>
+
+            <p id="bid-helper-text" class="text-center text-[11px] text-slate-400 font-medium mt-2.5">
+                Lances livres de 10 em 10 moedas.
+            </p>
+        </section>
+
+        <!-- ====================================== -->
+        <!-- PAINEL DO LEILOEIRO (APENAS HOST)      -->
+        <!-- ====================================== -->
+        <section id="host-controls" class="hidden mx-2.5 mt-3.5 glass-card rounded-3xl p-4 border-[#E8C67D]/40">
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-1.5">
+                    <span>👑</span>
+                    <h3 class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#F5DFA0]">Painel do Leiloeiro</h3>
+                </div>
+                <button id="btn-host-reset" type="button" class="text-[11px] font-bold text-rose-300 hover:text-rose-200 bg-rose-950/60 border border-rose-500/30 px-2.5 py-1 rounded-lg active:scale-95 transition">
+                    Reiniciar Jogo
+                </button>
+            </div>
+
+            <!-- Campo discreto para anotar o prêmio da rodada (usado no Olho Mágico e Histórico) -->
+            <div class="flex gap-2 mb-3">
+                <input
+                    id="input-round-prize"
+                    type="text"
+                    maxlength="36"
+                    placeholder="Prêmio da rodada (opcional — Olho Mágico / Histórico)"
+                    class="flex-1 bg-[#070B19]/85 border border-[#E8C67D]/30 focus:border-[#F5DFA0] rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none"
+                >
+                <button id="btn-save-round-prize" type="button" class="bg-[#E8C67D]/20 hover:bg-[#E8C67D]/30 border border-[#F5DFA0]/40 text-[#F5DFA0] text-xs font-bold px-3 py-2 rounded-xl active:scale-95 transition">
+                    Salvar
+                </button>
+            </div>
+
+            <button id="btn-host-next-round" type="button" class="w-full btn-gold font-extrabold text-sm py-3 px-4 rounded-xl tracking-wide">
+                ➡️ Próxima Rodada
+            </button>
+
+            <!-- Ferramentas discretas exclusivas do Modo Teste Local -->
+            <div id="local-test-tools" class="hidden mt-3 pt-3 border-t border-white/10 grid grid-cols-2 gap-2">
+                <button id="btn-test-zero-coins" type="button" class="bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-slate-200 text-[11px] font-bold py-2 px-2.5 rounded-xl active:scale-95 transition">
+                    💸 Testar com 0 moedas
+                </button>
+                <button id="btn-test-round-5" type="button" class="bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-slate-200 text-[11px] font-bold py-2 px-2.5 rounded-xl active:scale-95 transition">
+                    ⏭️ Pular p/ Rodada 5
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL: SELETOR DE ALVO (CARTAS DE PODER)   -->
+    <!-- ========================================== -->
+    <div id="modal-power-target" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-card border-[#F5DFA0]/50 rounded-3xl w-full max-w-sm p-5">
+            <div class="text-center mb-3.5">
+                <div id="power-target-icon" class="text-3xl mb-1">🔇</div>
+                <h3 id="power-target-title" class="font-display text-xl font-bold text-[#F5DFA0]">Escolha um Participante</h3>
+                <p id="power-target-desc" class="text-xs text-slate-300 mt-1">Selecione quem será afetado.</p>
+            </div>
+            <div id="power-target-list" class="space-y-2 mb-4 max-h-60 overflow-y-auto"></div>
+            <button id="btn-cancel-power-target" type="button" class="w-full bg-white/10 hover:bg-white/15 text-slate-200 font-bold py-2.5 rounded-xl text-sm transition">
+                Cancelar
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL: HISTÓRICO DAS RODADAS               -->
+    <!-- ========================================== -->
+    <div id="modal-history" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-card border-[#E8C67D]/40 rounded-3xl w-full max-w-md p-5 max-h-[82vh] flex flex-col">
+            <div class="flex items-center justify-between mb-3 pb-2.5 border-b border-white/10">
+                <h3 class="font-display text-xl font-bold text-[#F5DFA0]">📜 Histórico do Leilão</h3>
+                <button id="btn-close-history" type="button" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-bold">✕</button>
+            </div>
+            <div id="history-list" class="space-y-2 overflow-y-auto flex-1 pr-1"></div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL: CONFIRMAÇÃO CUSTOMIZADA (SEM ALERT) -->
+    <!-- ========================================== -->
+    <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-card border-[#E8C67D]/45 rounded-3xl w-full max-w-xs p-5 text-center">
+            <h3 id="confirm-title" class="font-display text-xl font-bold text-[#F5DFA0] mb-1.5">Confirmar</h3>
+            <p id="confirm-message" class="text-xs text-slate-300 mb-5 leading-relaxed">Tem certeza?</p>
+            <div class="flex gap-2.5">
+                <button id="btn-confirm-cancel" type="button" class="flex-1 bg-white/10 hover:bg-white/15 text-slate-200 font-bold py-2.5 rounded-xl text-sm">
+                    Cancelar
+                </button>
+                <button id="btn-confirm-ok" type="button" class="flex-1 btn-gold font-extrabold py-2.5 rounded-xl text-sm">
+                    Confirmar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- LÓGICA COMPLETA DO APLICATIVO              -->
+    <!-- ========================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            setDoc,
+            updateDoc,
+            onSnapshot,
+            runTransaction
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ==========================================
+        // 0. CONFIGURAÇÃO DA FAMÍLIA & FIREBASE PRÓPRIO
+        // ==========================================
+        // Altere a senha abaixo para a palavra ou número que você combinar com a família:
+        const SENHA_FAMILIA = "2027";
+
+        // Configuração real do projeto Firebase (vendido-190e2) para funcionar no Netlify / celulares:
+        const CUSTOM_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyCMLQLqtN9fuT7Fb_7W6k7iT9Bw1P6ngg0",
+            authDomain: "vendido-190e2.firebaseapp.com",
+            projectId: "vendido-190e2",
+            storageBucket: "vendido-190e2.firebasestorage.app",
+            messagingSenderId: "570570540547",
+            appId: "1:570570540547:web:8ff912e82f6f04eb4e7036",
+            measurementId: "G-SX6SGQLJ6J"
+        };
+
+        // ==========================================
+        // 1. CONSTANTES: AVATARES E 6 CARTAS DE PODER
+        // ==========================================
+        const BASE_TIMER_MS = 10000;       // 10 segundos padrão
+        const LIGHTNING_TIMER_MS = 4000;   // 4 segundos com Martelo Relâmpago
+        const INITIAL_COINS = 500;
+
+        const AVATAR_EMOJIS = ['🥂', '👑', '🎭', '🎩', '💎', '🦁', '🦊', '🦋', '⭐', '🔥', '🍀', '🎵', '🕶️', '🥳', '💃', '🕺'];
+
+        const AVATAR_SHAPES = {
+            circle: {
+                id: 'circle',
+                label: '●',
+                title: 'Círculo',
+                borderRadius: '9999px',
+                clipPath: 'none'
+            },
+            rounded: {
+                id: 'rounded',
+                label: '■',
+                title: 'Quadrado Arredondado',
+                borderRadius: '16px',
+                clipPath: 'none'
+            },
+            hexagon: {
+                id: 'hexagon',
+                label: '⬢',
+                title: 'Hexágono',
+                borderRadius: '0px',
+                clipPath: 'polygon(25% 6%, 75% 6%, 100% 50%, 75% 94%, 25% 94%, 0% 50%)'
+            },
+            diamond: {
+                id: 'diamond',
+                label: '◆',
+                title: 'Diamante',
+                borderRadius: '0px',
+                clipPath: 'polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)'
+            }
+        };
+
+        const AVATAR_COLORS = {
+            gold: {
+                id: 'gold',
+                title: 'Dourado',
+                gradient: 'linear-gradient(145deg, #D4AF37 0%, #8A6623 100%)'
+            },
+            ruby: {
+                id: 'ruby',
+                title: 'Rubi',
+                gradient: 'linear-gradient(145deg, #BE123C 0%, #7F1D1D 100%)'
+            },
+            emerald: {
+                id: 'emerald',
+                title: 'Esmeralda',
+                gradient: 'linear-gradient(145deg, #059669 0%, #064E3B 100%)'
+            },
+            sapphire: {
+                id: 'sapphire',
+                title: 'Safira',
+                gradient: 'linear-gradient(145deg, #2563EB 0%, #1E3A8A 100%)'
+            },
+            amethyst: {
+                id: 'amethyst',
+                title: 'Ametista',
+                gradient: 'linear-gradient(145deg, #7C3AED 0%, #4C1D95 100%)'
+            },
+            onyx: {
+                id: 'onyx',
+                title: 'Ônix',
+                gradient: 'linear-gradient(145deg, #334155 0%, #0F172A 100%)'
+            }
+        };
+
+        const POWER_CARDS = {
+            meia_entrada: {
+                id: 'meia_entrada',
+                icon: '🎟️',
+                name: 'Meia-Entrada (50% OFF)',
+                desc: 'Se você vencer esta rodada, paga apenas metade do valor (arredondado de 10 em 10).',
+                needsTarget: false
+            },
+            cadeira_bloqueada: {
+                id: 'cadeira_bloqueada',
+                icon: '🔇',
+                name: 'Cadeira Bloqueada',
+                desc: 'Escolha 1 participante para ficar impedido de dar lances até o fim da rodada atual.',
+                needsTarget: true
+            },
+            martelo_relampago: {
+                id: 'martelo_relampago',
+                icon: '⚡',
+                name: 'Martelo Relâmpago',
+                desc: 'Reduz o cronômetro da rodada atual de 10 segundos para 4 segundos a cada novo lance.',
+                needsTarget: false
+            },
+            corta_lance: {
+                id: 'corta_lance',
+                icon: '🚫',
+                name: 'Corta-Lance',
+                desc: 'Anula o último lance feito na rodada, devolvendo a liderança para quem estava ganhando antes.',
+                needsTarget: false
+            },
+            imposto_familia: {
+                id: 'imposto_familia',
+                icon: '💰',
+                name: 'Imposto da Família',
+                desc: 'Escolha um participante com saldo e transfira até 50 moedas dele direto para você.',
+                needsTarget: true
+            },
+            olho_magico: {
+                id: 'olho_magico',
+                icon: '👁️',
+                name: 'Olho Mágico',
+                desc: 'Revela em segredo apenas para você o prêmio desta rodada (ou avisa o leiloeiro).',
+                needsTarget: false
+            }
+        };
+
+        // ==========================================
+        // 2. ESTADO GLOBAL DA APLICAÇÃO
+        // ==========================================
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'leilao-familia-app';
+        let fbApp = null;
+        let auth = null;
+        let db = null;
+        let firebaseReady = false;
+
+        let currentUser = null;
+        let isLocalMode = false;
+        let currentRoomCode = null;
+        let roomState = null;
+
+        let unsubscribeRoom = null;
+        let timerInterval = null;
+        let botInterval = null;
+
+        let selectedBidAmount = 10;
+        let selectedAvatar = {
+            emoji: '🥂',
+            shape: 'circle',
+            color: 'gold',
+            photo: null
+        };
+
+        let soundEnabled = true;
+        let audioCtx = null;
+        let cachedAuctioneerVoice = null;
+        let speechWarmedUp = false;
+
+        let lastBidAtSeen = null;
+        let lastPowerAtSeen = null;
+        let lastStatusSeen = null;
+        let lastBeepSecond = null;
+        let isFinalizingRound = false;
+        let pendingConfirmAction = null;
+
+        // ==========================================
+        // 3. UTILITÁRIOS (AVATAR, TOAST, MODAL, ÁUDIO)
+        // ==========================================
+        function escapeHTML(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function normalizeAvatar(avatar) {
+            const shapeKey = avatar?.shape && AVATAR_SHAPES[avatar.shape] ? avatar.shape : 'circle';
+            const colorKey = avatar?.color && AVATAR_COLORS[avatar.color] ? avatar.color : 'gold';
+            return {
+                emoji: avatar?.emoji || '🥂',
+                shape: shapeKey,
+                color: colorKey,
+                photo: typeof avatar?.photo === 'string' && avatar.photo.startsWith('data:image/') ? avatar.photo : null
+            };
+        }
+
+        /**
+         * Renderiza o avatar com moldura dourada explícita (funciona em Círculo, Quadrado, Hexágono e Diamante)
+         * usando apenas estilos inline explícitos (zero classes Tailwind dinâmicas).
+         */
+        function renderAvatarHTML(avatar, sizePx = 48, fontSizePx = 22, highlight = false) {
+            const av = normalizeAvatar(avatar);
+            const shape = AVATAR_SHAPES[av.shape];
+            const color = AVATAR_COLORS[av.color];
+            const framePadding = sizePx >= 64 ? 3.5 : 2.5;
+            const frameBg = highlight
+                ? 'linear-gradient(145deg, #FFF5D1 0%, #F5DFA0 50%, #C99B3B 100%)'
+                : 'linear-gradient(145deg, #F5DFA0 0%, #B88628 100%)';
+            const shadowStyle = highlight
+                ? 'filter: drop-shadow(0 0 10px rgba(245, 223, 160, 0.55));'
+                : 'filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));';
+
+            const innerContent = av.photo
+                ? `<img src="${av.photo}" alt="Avatar" style="width:100%;height:100%;object-fit:cover;display:block;">`
+                : `<span style="font-size:${fontSizePx}px;line-height:1;user-select:none;">${escapeHTML(av.emoji)}</span>`;
+
+            return `
+                <div style="width:${sizePx}px;height:${sizePx}px;padding:${framePadding}px;background:${frameBg};border-radius:${shape.borderRadius};clip-path:${shape.clipPath};display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;${shadowStyle}">
+                    <div style="width:100%;height:100%;background:${color.gradient};border-radius:${shape.borderRadius};clip-path:${shape.clipPath};display:flex;align-items:center;justify-content:center;overflow:hidden;">
+                        ${innerContent}
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateLobbyAvatarPreview() {
+            const preview = document.getElementById('lobby-avatar-preview');
+            if (!preview) return;
+            preview.innerHTML = renderAvatarHTML(selectedAvatar, 84, 38, true);
+
+            const clearBtn = document.getElementById('btn-clear-photo');
+            if (clearBtn) {
+                clearBtn.classList.toggle('hidden', !selectedAvatar.photo);
+            }
+        }
+
+        /**
+         * Inicializa o seletor de avatar imediatamente, 100% independente do Firebase.
+         */
+        function initAvatarPicker() {
+            const emojiGrid = document.getElementById('avatar-emoji-grid');
+            const shapeGrid = document.getElementById('avatar-shape-grid');
+            const colorGrid = document.getElementById('avatar-color-grid');
+            if (!emojiGrid || !shapeGrid || !colorGrid) return;
+
+            const renderPicker = () => {
+                // 16 Emojis
+                emojiGrid.innerHTML = '';
+                AVATAR_EMOJIS.forEach((em) => {
+                    const isSelected = !selectedAvatar.photo && selectedAvatar.emoji === em;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.textContent = em;
+                    btn.setAttribute('aria-label', `Selecionar ícone ${em}`);
+                    btn.style.cssText = `
+                        height: 36px;
+                        border-radius: 10px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 18px;
+                        cursor: pointer;
+                        transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+                        background: ${isSelected ? 'rgba(232, 198, 125, 0.28)' : 'rgba(255, 255, 255, 0.05)'};
+                        border: ${isSelected ? '2px solid #F5DFA0' : '1px solid rgba(255, 255, 255, 0.10)'};
+                        transform: ${isSelected ? 'scale(1.08)' : 'scale(1)'};
+                        box-shadow: ${isSelected ? '0 0 12px rgba(245, 223, 160, 0.35)' : 'none'};
+                    `;
+                    btn.addEventListener('click', () => {
+                        selectedAvatar.emoji = em;
+                        selectedAvatar.photo = null;
+                        renderPicker();
+                    });
+                    emojiGrid.appendChild(btn);
+                });
+
+                // 4 Formatos
+                shapeGrid.innerHTML = '';
+                Object.values(AVATAR_SHAPES).forEach((sh) => {
+                    const isSelected = selectedAvatar.shape === sh.id;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.textContent = sh.label;
+                    btn.title = sh.title;
+                    btn.setAttribute('aria-label', `Formato ${sh.title}`);
+                    btn.style.cssText = `
+                        width: 38px;
+                        height: 38px;
+                        border-radius: 10px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 16px;
+                        font-weight: 700;
+                        cursor: pointer;
+                        transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+                        color: ${isSelected ? '#FFF5D1' : '#94A3B8'};
+                        background: ${isSelected ? 'rgba(232, 198, 125, 0.28)' : 'rgba(255, 255, 255, 0.05)'};
+                        border: ${isSelected ? '2px solid #F5DFA0' : '1px solid rgba(255, 255, 255, 0.12)'};
+                        transform: ${isSelected ? 'scale(1.08)' : 'scale(1)'};
+                        box-shadow: ${isSelected ? '0 0 12px rgba(245, 223, 160, 0.35)' : 'none'};
+                    `;
+                    btn.addEventListener('click', () => {
+                        selectedAvatar.shape = sh.id;
+                        renderPicker();
+                    });
+                    shapeGrid.appendChild(btn);
+                });
+
+                // 6 Cores de Gala
+                colorGrid.innerHTML = '';
+                Object.values(AVATAR_COLORS).forEach((co) => {
+                    const isSelected = selectedAvatar.color === co.id;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.title = co.title;
+                    btn.setAttribute('aria-label', `Cor ${co.title}`);
+                    btn.style.cssText = `
+                        width: 30px;
+                        height: 30px;
+                        border-radius: 9999px;
+                        cursor: pointer;
+                        background: ${co.gradient};
+                        transition: transform 0.12s ease, box-shadow 0.12s ease;
+                        border: ${isSelected ? '2.5px solid #FFF5D1' : '1.5px solid rgba(255, 255, 255, 0.25)'};
+                        transform: ${isSelected ? 'scale(1.16)' : 'scale(1)'};
+                        box-shadow: ${isSelected ? '0 0 14px rgba(245, 223, 160, 0.65)' : 'none'};
+                    `;
+                    btn.addEventListener('click', () => {
+                        selectedAvatar.color = co.id;
+                        renderPicker();
+                    });
+                    colorGrid.appendChild(btn);
+                });
+
+                updateLobbyAvatarPreview();
+            };
+
+            // Upload de foto da galeria (redimensiona para 120x120 JPEG leve)
+            const photoInput = document.getElementById('input-avatar-photo');
+            const uploadBtn = document.getElementById('btn-upload-photo');
+            const clearBtn = document.getElementById('btn-clear-photo');
+
+            if (uploadBtn && photoInput) {
+                uploadBtn.addEventListener('click', () => {
+                    photoInput.value = '';
+                    photoInput.click();
+                });
+
+                photoInput.addEventListener('change', (ev) => {
+                    const file = ev.target.files?.[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                        const img = new Image();
+                        img.onload = () => {
+                            try {
+                                const canvas = document.createElement('canvas');
+                                const size = 120;
+                                canvas.width = size;
+                                canvas.height = size;
+                                const ctx = canvas.getContext('2d');
+                                const minSide = Math.min(img.width, img.height);
+                                const sx = (img.width - minSide) / 2;
+                                const sy = (img.height - minSide) / 2;
+                                ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+                                selectedAvatar.photo = canvas.toDataURL('image/jpeg', 0.72);
+                                renderPicker();
+                                showToast('Foto de perfil aplicada!', 'success');
+                            } catch (e) {
+                                showToast('Não foi possível processar a imagem.', 'error');
+                            }
+                        };
+                        img.src = reader.result;
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            if (clearBtn) {
+                clearBtn.addEventListener('click', () => {
+                    selectedAvatar.photo = null;
+                    renderPicker();
+                });
+            }
+
+            renderPicker();
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            const styles = {
+                success: 'bg-emerald-950/95 border-emerald-400/60 text-emerald-100',
+                error: 'bg-rose-950/95 border-rose-400/60 text-rose-100',
+                info: 'bg-[#0F172A]/95 border-[#E8C67D]/55 text-[#FFF5D1]'
+            };
+            toast.className = `pointer-events-auto border rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold text-center shadow-2xl backdrop-blur-md transition-all duration-200 ${styles[type] || styles.info}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-8px)';
+                setTimeout(() => toast.remove(), 220);
+            }, 3200);
+        }
+
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            pendingConfirmAction = onConfirm;
+            document.getElementById('modal-confirm').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            pendingConfirmAction = null;
+            document.getElementById('modal-confirm').classList.add('hidden');
+        }
+
+        function generateRoomCode() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+            let code = '';
+            for (let i = 0; i < 4; i++) {
+                code += chars[Math.floor(Math.random() * chars.length)];
+            }
+            return code;
+        }
+
+        function createShuffledDeck() {
+            const ids = Object.keys(POWER_CARDS);
+            for (let i = ids.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [ids[i], ids[j]] = [ids[j], ids[i]];
+            }
+            return ids.map((cardId, index) => ({
+                index,
+                cardId,
+                pickedBy: null,
+                pickedByName: null
+            }));
+        }
+
+        function getPlayerBidLimit(player, round) {
+            if (!player) return 0;
+            if (round === 5 && (player.coins || 0) <= 0) {
+                return 100; // Crédito discreto na Rodada 5 para quem estiver zerado
+            }
+            return player.coins || 0;
+        }
+
+        // Web Audio API + Web Speech API (sem URLs externos)
+        function loadAuctioneerVoice() {
+            if (!('speechSynthesis' in window)) return null;
+            try {
+                const voices = window.speechSynthesis.getVoices() || [];
+                if (voices.length === 0) return cachedAuctioneerVoice;
+
+                const preferredNames = [
+                    'daniel',
+                    'felipe',
+                    'antonio',
+                    'antônio',
+                    'ricardo',
+                    'google português do brasil',
+                    'português do brasil'
+                ];
+
+                const ptBrVoices = voices.filter(v => (v.lang || '').toLowerCase().replace('_', '-').startsWith('pt-br'));
+                const ptVoices = voices.filter(v => (v.lang || '').toLowerCase().startsWith('pt'));
+
+                let chosen = null;
+                for (const keyword of preferredNames) {
+                    chosen = ptBrVoices.find(v => (v.name || '').toLowerCase().includes(keyword));
+                    if (chosen) break;
+                }
+                if (!chosen) chosen = ptBrVoices[0] || ptVoices[0] || null;
+                cachedAuctioneerVoice = chosen;
+                return chosen;
+            } catch (_) {
+                return null;
+            }
+        }
+
+        if ('speechSynthesis' in window) {
+            loadAuctioneerVoice();
+            if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+                window.speechSynthesis.onvoiceschanged = loadAuctioneerVoice;
+            }
+        }
+
+        function unlockAudio() {
+            try {
+                if (!audioCtx) {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (Ctx) audioCtx = new Ctx();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+            } catch (_) { /* ignora bloqueios de áudio */ }
+
+            if (!speechWarmedUp && 'speechSynthesis' in window) {
+                try {
+                    loadAuctioneerVoice();
+                    const warmUtterance = new SpeechSynthesisUtterance(' ');
+                    warmUtterance.lang = 'pt-BR';
+                    warmUtterance.volume = 0;
+                    warmUtterance.rate = 1;
+                    window.speechSynthesis.speak(warmUtterance);
+                    speechWarmedUp = true;
+                } catch (_) { /* ignora bloqueios de fala */ }
+            }
+        }
+
+        function speakSoldVoice() {
+            if (!soundEnabled || !('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance('Vendido!');
+                utterance.lang = 'pt-BR';
+                utterance.pitch = 0.78;
+                utterance.rate = 0.95;
+                utterance.volume = 1.0;
+
+                const voice = cachedAuctioneerVoice || loadAuctioneerVoice();
+                if (voice) utterance.voice = voice;
+
+                window.speechSynthesis.speak(utterance);
+            } catch (_) { /* ignora erro de síntese de voz */ }
+        }
+
+        function playTone(freq, duration, type = 'sine', volume = 0.14, delay = 0) {
+            if (!soundEnabled || !audioCtx) return;
+            try {
+                const now = audioCtx.currentTime + delay;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, now);
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + duration + 0.02);
+            } catch (_) { /* ignora erro de áudio */ }
+        }
+
+        function playBidSound() {
+            playTone(587.33, 0.1, 'triangle', 0.15, 0);
+            playTone(880, 0.14, 'triangle', 0.14, 0.07);
+        }
+
+        function playTickSound() {
+            playTone(960, 0.08, 'sine', 0.13, 0);
+        }
+
+        function playGavelSound() {
+            playTone(150, 0.14, 'sawtooth', 0.22, 0);
+            playTone(120, 0.16, 'sawtooth', 0.22, 0.28);
+            playTone(95, 0.25, 'sawtooth', 0.26, 0.56);
+        }
+
+        function playPowerCardSound() {
+            playTone(440, 0.12, 'triangle', 0.16, 0);
+            playTone(659.25, 0.14, 'triangle', 0.16, 0.08);
+            playTone(987.77, 0.22, 'triangle', 0.18, 0.16);
+        }
+
+        function playSurpriseFanfare() {
+            const notes = [523.25, 659.25, 783.99, 1046.5, 1318.51];
+            notes.forEach((n, idx) => playTone(n, 0.22, 'triangle', 0.16, idx * 0.09));
+        }
+
+        function launchConfetti() {
+            const colors = ['#F5DFA0', '#E8C67D', '#C99B3B', '#FFFFFF', '#38BDF8', '#FB7185'];
+            for (let i = 0; i < 42; i++) {
+                const el = document.createElement('div');
+                el.className = 'confetti-piece';
+                const size = 6 + Math.random() * 6;
+                el.style.width = `${size}px`;
+                el.style.height = `${size * 1.4}px`;
+                el.style.left = `${Math.random() * 100}vw`;
+                el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                el.style.animationDuration = `${2.2 + Math.random() * 1.8}s`;
+                el.style.animationDelay = `${Math.random() * 0.35}s`;
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 4400);
+            }
+        }
+
+        // ==========================================
+        // 4. INICIALIZAÇÃO SEGURA DO FIREBASE (BACKGROUND)
+        // ==========================================
+        function setServerStatus(state, label) {
+            const dot = document.getElementById('server-status-dot');
+            const text = document.getElementById('server-status-text');
+            const retryBtn = document.getElementById('btn-retry-server');
+            const createBtn = document.getElementById('btn-create-room');
+            const joinBtn = document.getElementById('btn-join-room');
+
+            if (text) text.textContent = label;
+            if (state === 'online') {
+                if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+                if (retryBtn) retryBtn.classList.add('hidden');
+                if (createBtn) createBtn.disabled = false;
+                if (joinBtn) joinBtn.disabled = false;
+            } else if (state === 'connecting') {
+                if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+                if (retryBtn) retryBtn.classList.add('hidden');
+                if (createBtn) createBtn.disabled = true;
+                if (joinBtn) joinBtn.disabled = true;
+            } else {
+                if (dot) dot.className = 'w-2 h-2 rounded-full bg-rose-400';
+                if (retryBtn) retryBtn.classList.remove('hidden');
+                if (createBtn) createBtn.disabled = true;
+                if (joinBtn) joinBtn.disabled = true;
+            }
+        }
+
+        async function initFirebaseBackground() {
+            setServerStatus('connecting', 'Conectando ao modo online...');
+            try {
+                const rawConfig = CUSTOM_FIREBASE_CONFIG
+                    || (typeof __firebase_config !== 'undefined' && __firebase_config ? __firebase_config : null);
+
+                if (!rawConfig) {
+                    firebaseReady = false;
+                    setServerStatus('offline', 'Offline — Modo Local disponível');
+                    return;
+                }
+
+                const config = typeof rawConfig === 'string'
+                    ? JSON.parse(rawConfig)
+                    : rawConfig;
+
+                if (!fbApp) {
+                    fbApp = initializeApp(config);
+                    auth = getAuth(fbApp);
+                    db = getFirestore(fbApp);
+                }
+
+                if (!CUSTOM_FIREBASE_CONFIG && typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                if (auth.currentUser) {
+                    currentUser = auth.currentUser;
+                    firebaseReady = true;
+                    setServerStatus('online', 'Online — Multiplayer pronto');
+                } else {
+                    firebaseReady = false;
+                    setServerStatus('offline', 'Offline — Modo Local disponível');
+                }
+            } catch (err) {
+                console.warn('Firebase indisponível, mantendo Modo Local:', err);
+                firebaseReady = false;
+                setServerStatus('offline', 'Offline — Modo Local disponível');
+            }
+        }
+
+        function getRoomDocRef(code) {
+            return doc(db, 'artifacts', appId, 'public', 'data', 'leilao_rooms', code);
+        }
+
+        // ==========================================
+        // 5. GERENCIAMENTO DE SALA (ONLINE & LOCAL)
+        // ==========================================
+        function cleanupRoomRuntime() {
+            if (unsubscribeRoom) {
+                try { unsubscribeRoom(); } catch (_) {}
+                unsubscribeRoom = null;
+            }
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            if (botInterval) {
+                clearInterval(botInterval);
+                botInterval = null;
+            }
+        }
+
+        function enterGameScreen(code) {
+            currentRoomCode = code;
+            lastBidAtSeen = null;
+            lastPowerAtSeen = null;
+            lastStatusSeen = null;
+            lastBeepSecond = null;
+            isFinalizingRound = false;
+
+            document.getElementById('display-room-code').textContent = code;
+            document.getElementById('screen-lobby').classList.add('hidden');
+            document.getElementById('screen-game').classList.remove('hidden');
+
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(updateTimerUI, 100);
+        }
+
+        function leaveRoom() {
+            cleanupRoomRuntime();
+            isLocalMode = false;
+            currentRoomCode = null;
+            roomState = null;
+            document.getElementById('screen-game').classList.add('hidden');
+            document.getElementById('screen-lobby').classList.remove('hidden');
+            document.getElementById('modal-power-target').classList.add('hidden');
+            document.getElementById('modal-history').classList.add('hidden');
+        }
+
+        function validateFamilyPassword() {
+            const input = document.getElementById('input-family-password');
+            const typed = (input?.value || '').trim();
+            if (!typed) {
+                showToast('🔒 Digite a Senha da Família para entrar no modo online!', 'error');
+                input?.focus();
+                return false;
+            }
+            if (typed.toLowerCase() !== String(SENHA_FAMILIA).trim().toLowerCase()) {
+                showToast('🔒 Senha da Família incorreta! Confira com o organizador.', 'error');
+                input?.focus();
+                return false;
+            }
+            return true;
+        }
+
+        async function createOnlineRoom() {
+            const name = document.getElementById('input-player-name').value.trim();
+            if (!name) {
+                showToast('Digite seu nome ou apelido primeiro!', 'error');
+                return;
+            }
+            if (!validateFamilyPassword()) return;
+            if (!firebaseReady || !currentUser) {
+                showToast('Modo online indisponível. Use o Modo Teste Local!', 'error');
+                return;
+            }
+
+            unlockAudio();
+            isLocalMode = false;
+            const code = generateRoomCode();
+
+            try {
+                const roomRef = getRoomDocRef(code);
+                const initialData = {
+                    code,
+                    hostId: currentUser.uid,
+                    round: 1,
+                    status: 'drafting',
+                    roundSettled: false,
+                    currentBid: 0,
+                    highestBidderId: null,
+                    highestBidderName: null,
+                    previousBid: null,
+                    timerEndsAt: null,
+                    roundTimerDurationMs: BASE_TIMER_MS,
+                    lastBidAt: null,
+                    lastWinner: null,
+                    cardDeck: createShuffledDeck(),
+                    activeRoundPower: null,
+                    blockedPlayerId: null,
+                    halfPricePlayerId: null,
+                    secretRoundPrize: '',
+                    players: {
+                        [currentUser.uid]: {
+                            uid: currentUser.uid,
+                            name,
+                            avatar: { ...selectedAvatar },
+                            coins: INITIAL_COINS,
+                            seat: 1,
+                            cardId: null,
+                            cardUsed: false,
+                            joinedAt: Date.now()
+                        }
+                    },
+                    history: []
+                };
+
+                await setDoc(roomRef, initialData);
+                enterGameScreen(code);
+                subscribeToOnlineRoom(code);
+                showToast(`Sala ${code} criada! Escolha sua Carta de Poder.`, 'success');
+            } catch (err) {
+                console.error('Erro ao criar sala:', err);
+                showToast('Não foi possível criar a sala online.', 'error');
+            }
+        }
+
+        async function joinOnlineRoom() {
+            const name = document.getElementById('input-player-name').value.trim();
+            const code = document.getElementById('input-room-code').value.trim().toUpperCase();
+            if (!name) {
+                showToast('Digite seu nome ou apelido primeiro!', 'error');
+                return;
+            }
+            if (!validateFamilyPassword()) return;
+            if (code.length !== 4) {
+                showToast('Digite o código de 4 letras da sala!', 'error');
+                return;
+            }
+            if (!firebaseReady || !currentUser) {
+                showToast('Modo online indisponível no momento.', 'error');
+                return;
+            }
+
+            unlockAudio();
+            isLocalMode = false;
+
+            try {
+                const roomRef = getRoomDocRef(code);
+                await runTransaction(db, async (tx) => {
+                    const snap = await tx.get(roomRef);
+                    if (!snap.exists()) throw new Error('ROOM_NOT_FOUND');
+                    const data = snap.data();
+                    const players = { ...(data.players || {}) };
+
+                    if (!players[currentUser.uid]) {
+                        const usedSeats = new Set(Object.values(players).map(p => p.seat));
+                        let nextSeat = null;
+                        for (let s = 1; s <= 6; s++) {
+                            if (!usedSeats.has(s)) {
+                                nextSeat = s;
+                                break;
+                            }
+                        }
+                        if (!nextSeat) throw new Error('ROOM_FULL');
+
+                        players[currentUser.uid] = {
+                            uid: currentUser.uid,
+                            name,
+                            avatar: { ...selectedAvatar },
+                            coins: INITIAL_COINS,
+                            seat: nextSeat,
+                            cardId: null,
+                            cardUsed: false,
+                            joinedAt: Date.now()
+                        };
+                        tx.update(roomRef, { players });
+                    }
+                });
+
+                enterGameScreen(code);
+                subscribeToOnlineRoom(code);
+                showToast(`Você entrou na sala ${code}!`, 'success');
+            } catch (err) {
+                console.error('Erro ao entrar na sala:', err);
+                const msgs = {
+                    ROOM_NOT_FOUND: 'Sala não encontrada. Confira o código!',
+                    ROOM_FULL: 'Esta sala já está lotada (6/6 participantes).'
+                };
+                showToast(msgs[err.message] || 'Erro ao entrar na sala.', 'error');
+            }
+        }
+
+        function subscribeToOnlineRoom(code) {
+            cleanupRoomRuntime();
+            timerInterval = setInterval(updateTimerUI, 100);
+            const roomRef = getRoomDocRef(code);
+            unsubscribeRoom = onSnapshot(
+                roomRef,
+                (snap) => {
+                    if (!snap.exists()) {
+                        showToast('A sala foi encerrada.', 'error');
+                        leaveRoom();
+                        return;
+                    }
+                    handleRoomUpdate(snap.data());
+                },
+                (err) => {
+                    console.error('Erro no listener da sala:', err);
+                    showToast('Instabilidade na conexão com a sala.', 'error');
+                }
+            );
+        }
+
+        // ==========================================
+        // 6. MODO TESTE LOCAL (SOLO COM 5 BOTS)
+        // ==========================================
+        function startLocalTestMode() {
+            const name = document.getElementById('input-player-name').value.trim() || 'Você';
+            unlockAudio();
+            cleanupRoomRuntime();
+
+            isLocalMode = true;
+            const localUid = 'local-user';
+            currentUser = { uid: localUid };
+
+            const players = {
+                [localUid]: { uid: localUid, name, avatar: { ...selectedAvatar }, coins: INITIAL_COINS, seat: 1, cardId: null, cardUsed: false },
+                'bot-2': { uid: 'bot-2', name: 'Carol', avatar: { emoji: '🦋', shape: 'circle', color: 'amethyst', photo: null }, coins: INITIAL_COINS, seat: 2, isBot: true, cardId: null, cardUsed: false },
+                'bot-3': { uid: 'bot-3', name: 'Rê', avatar: { emoji: '🕶️', shape: 'rounded', color: 'sapphire', photo: null }, coins: INITIAL_COINS, seat: 3, isBot: true, cardId: null, cardUsed: false },
+                'bot-4': { uid: 'bot-4', name: 'Isa', avatar: { emoji: '🦊', shape: 'hexagon', color: 'ruby', photo: null }, coins: INITIAL_COINS, seat: 4, isBot: true, cardId: null, cardUsed: false },
+                'bot-5': { uid: 'bot-5', name: 'Mãe', avatar: { emoji: '💎', shape: 'diamond', color: 'emerald', photo: null }, coins: INITIAL_COINS, seat: 5, isBot: true, cardId: null, cardUsed: false },
+                'bot-6': { uid: 'bot-6', name: 'Clarinha', avatar: { emoji: '🥳', shape: 'circle', color: 'onyx', photo: null }, coins: INITIAL_COINS, seat: 6, isBot: true, cardId: null, cardUsed: false }
+            };
+
+            const localData = {
+                code: 'TESTE',
+                hostId: localUid,
+                round: 1,
+                status: 'drafting',
+                roundSettled: false,
+                currentBid: 0,
+                highestBidderId: null,
+                highestBidderName: null,
+                previousBid: null,
+                timerEndsAt: null,
+                roundTimerDurationMs: BASE_TIMER_MS,
+                lastBidAt: null,
+                lastWinner: null,
+                cardDeck: createShuffledDeck(),
+                activeRoundPower: null,
+                blockedPlayerId: null,
+                halfPricePlayerId: null,
+                secretRoundPrize: 'Cesta Gourmet de Réveillon',
+                players,
+                history: []
+            };
+
+            enterGameScreen('TESTE');
+            handleRoomUpdate(localData);
+            showToast('Modo Teste Local iniciado! Escolha sua Carta de Poder.', 'success');
+
+            botInterval = setInterval(simulateBotTurn, 2500);
+        }
+
+        function simulateBotTurn() {
+            if (!isLocalMode || !roomState || roomState.status !== 'bidding' || roomState.roundSettled) return;
+            const now = Date.now();
+            if (roomState.timerEndsAt && now >= roomState.timerEndsAt) return;
+            if (Math.random() > 0.48) return;
+
+            const minNext = (roomState.currentBid || 0) + 10;
+            if (minNext > 150 && Math.random() > 0.25) return;
+
+            const eligibleBots = Object.values(roomState.players).filter(p =>
+                p.isBot &&
+                p.uid !== roomState.highestBidderId &&
+                p.uid !== roomState.blockedPlayerId &&
+                getPlayerBidLimit(p, roomState.round) >= minNext
+            );
+            if (eligibleBots.length === 0) return;
+
+            const bot = eligibleBots[Math.floor(Math.random() * eligibleBots.length)];
+            const limit = getPlayerBidLimit(bot, roomState.round);
+            const extra = (Math.random() > 0.78 && limit >= minNext + 10) ? 10 : 0;
+            const bidVal = minNext + extra;
+            const duration = roomState.roundTimerDurationMs || BASE_TIMER_MS;
+
+            const previousBid = roomState.currentBid > 0
+                ? {
+                    amount: roomState.currentBid,
+                    bidderId: roomState.highestBidderId,
+                    bidderName: roomState.highestBidderName
+                }
+                : null;
+
+            handleRoomUpdate({
+                ...roomState,
+                previousBid,
+                currentBid: bidVal,
+                highestBidderId: bot.uid,
+                highestBidderName: bot.name,
+                timerEndsAt: now + duration,
+                lastBidAt: now
+            });
+        }
+
+        // ==========================================
+        // 7. SORTEIO E ATIVAÇÃO DAS 6 CARTAS DE PODER
+        // ==========================================
+        async function pickDraftCard(cardIndex) {
+            if (!roomState || roomState.status !== 'drafting' || !currentUser) return;
+            const me = roomState.players?.[currentUser.uid];
+            if (!me) return;
+            if (me.cardId) {
+                showToast('Você já escolheu sua Carta de Poder!', 'info');
+                return;
+            }
+
+            unlockAudio();
+
+            if (isLocalMode) {
+                const deck = roomState.cardDeck.map(c => ({ ...c }));
+                const slot = deck[cardIndex];
+                if (!slot || slot.pickedBy) return;
+
+                slot.pickedBy = currentUser.uid;
+                slot.pickedByName = me.name;
+
+                const players = { ...roomState.players };
+                players[currentUser.uid] = { ...me, cardId: slot.cardId, cardUsed: false };
+
+                Object.values(players).forEach(p => {
+                    if (p.isBot && !p.cardId) {
+                        const free = deck.find(s => !s.pickedBy);
+                        if (free) {
+                            free.pickedBy = p.uid;
+                            free.pickedByName = p.name;
+                            players[p.uid] = { ...p, cardId: free.cardId, cardUsed: false };
+                        }
+                    }
+                });
+
+                playPowerCardSound();
+                handleRoomUpdate({ ...roomState, cardDeck: deck, players });
+                showToast(`Você tirou: ${POWER_CARDS[slot.cardId].name}!`, 'success');
+                return;
+            }
+
+            try {
+                const roomRef = getRoomDocRef(currentRoomCode);
+                let pickedCardId = null;
+                await runTransaction(db, async (tx) => {
+                    const snap = await tx.get(roomRef);
+                    if (!snap.exists()) throw new Error('NO_ROOM');
+                    const data = snap.data();
+                    if (data.status !== 'drafting') throw new Error('NOT_DRAFTING');
+
+                    const players = { ...(data.players || {}) };
+                    const player = players[currentUser.uid];
+                    if (!player) throw new Error('NOT_IN_ROOM');
+                    if (player.cardId) throw new Error('ALREADY_PICKED');
+
+                    const deck = (data.cardDeck || []).map(c => ({ ...c }));
+                    const slot = deck[cardIndex];
+                    if (!slot || slot.pickedBy) throw new Error('CARD_TAKEN');
+
+                    slot.pickedBy = currentUser.uid;
+                    slot.pickedByName = player.name;
+                    pickedCardId = slot.cardId;
+                    players[currentUser.uid] = { ...player, cardId: slot.cardId, cardUsed: false };
+
+                    tx.update(roomRef, { cardDeck: deck, players });
+                });
+
+                if (pickedCardId && POWER_CARDS[pickedCardId]) {
+                    playPowerCardSound();
+                    showToast(`Você tirou: ${POWER_CARDS[pickedCardId].name}!`, 'success');
+                }
+            } catch (err) {
+                console.error('Erro ao escolher carta:', err);
+                const msgs = {
+                    CARD_TAKEN: 'Alguém pegou essa carta no mesmo instante! Escolha outra.',
+                    ALREADY_PICKED: 'Você já escolheu sua carta!',
+                    NOT_DRAFTING: 'O sorteio já terminou.'
+                };
+                showToast(msgs[err.message] || 'Não foi possível escolher a carta.', 'error');
+            }
+        }
+
+        async function startAuctionAfterDraft() {
+            if (!roomState || !currentUser || roomState.hostId !== currentUser.uid) return;
+            unlockAudio();
+
+            const allPlayers = Object.values(roomState.players || {});
+            const allPicked = allPlayers.length > 0 && allPlayers.every(p => Boolean(p.cardId));
+            if (!allPicked) {
+                showToast('Aguarde todos os participantes escolherem sua carta!', 'info');
+                return;
+            }
+
+            const patch = {
+                round: 1,
+                status: 'bidding',
+                roundSettled: false,
+                currentBid: 0,
+                highestBidderId: null,
+                highestBidderName: null,
+                previousBid: null,
+                timerEndsAt: null,
+                roundTimerDurationMs: BASE_TIMER_MS,
+                lastBidAt: null,
+                activeRoundPower: null,
+                blockedPlayerId: null,
+                halfPricePlayerId: null
+            };
+
+            if (isLocalMode) {
+                handleRoomUpdate({ ...roomState, ...patch });
+                showToast('Rodada 1 aberta! Lances livres liberados.', 'success');
+                return;
+            }
+
+            try {
+                await updateDoc(getRoomDocRef(currentRoomCode), patch);
+            } catch (err) {
+                showToast('Erro ao iniciar o leilão.', 'error');
+            }
+        }
+
+        function onMyPowerCardClick() {
+            if (!roomState || !currentUser) return;
+            const me = roomState.players?.[currentUser.uid];
+            if (!me || !me.cardId) return;
+
+            if (me.cardUsed) {
+                showToast('Você já usou sua Carta de Poder neste leilão.', 'info');
+                return;
+            }
+            if (roomState.status !== 'bidding') {
+                showToast('As cartas só podem ser ativadas durante uma rodada aberta!', 'info');
+                return;
+            }
+            if (roomState.activeRoundPower) {
+                showToast(`Já existe uma carta ativa nesta rodada (${roomState.activeRoundPower.cardName})!`, 'error');
+                return;
+            }
+
+            const card = POWER_CARDS[me.cardId];
+            if (!card) return;
+
+            if (card.id === 'corta_lance' && (!roomState.currentBid || roomState.currentBid <= 0)) {
+                showToast('Ainda não há nenhum lance nesta rodada para anular!', 'error');
+                return;
+            }
+
+            if (card.needsTarget) {
+                openPowerTargetModal(card);
+            } else {
+                activatePowerCard(card.id, null);
+            }
+        }
+
+        function openPowerTargetModal(card) {
+            const modal = document.getElementById('modal-power-target');
+            document.getElementById('power-target-icon').textContent = card.icon;
+            document.getElementById('power-target-title').textContent = card.name;
+            document.getElementById('power-target-desc').textContent =
+                card.id === 'cadeira_bloqueada'
+                    ? 'Escolha quem ficará impedido de dar lances nesta rodada:'
+                    : 'Escolha de quem você vai transferir até 50 moedas:';
+
+            const list = document.getElementById('power-target-list');
+            const candidates = Object.values(roomState.players || {}).filter(p => {
+                if (p.uid === currentUser.uid) return false;
+                if (card.id === 'imposto_familia' && (p.coins || 0) <= 0) return false;
+                return true;
+            });
+
+            if (candidates.length === 0) {
+                showToast(
+                    card.id === 'imposto_familia'
+                        ? 'Nenhum outro participante possui moedas no momento!'
+                        : 'Nenhum outro participante disponível na sala!',
+                    'error'
+                );
+                return;
+            }
+
+            list.innerHTML = candidates.map(p => `
+                <button
+                    type="button"
+                    data-target-uid="${escapeHTML(p.uid)}"
+                    class="w-full bg-white/[0.06] hover:bg-[#E8C67D]/20 border border-[#E8C67D]/30 hover:border-[#F5DFA0] rounded-2xl px-4 py-3 flex items-center justify-between text-left transition active:scale-[0.98]"
+                >
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        ${renderAvatarHTML(p.avatar, 38, 17, false)}
+                        <span class="font-bold text-sm text-white truncate">${escapeHTML(p.name)}</span>
+                    </div>
+                    <span class="text-xs font-extrabold text-[#F5DFA0] tabular-nums shrink-0">🪙 ${p.coins}</span>
+                </button>
+            `).join('');
+
+            list.querySelectorAll('button[data-target-uid]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetUid = btn.getAttribute('data-target-uid');
+                    modal.classList.add('hidden');
+                    activatePowerCard(card.id, targetUid);
+                });
+            });
+
+            modal.classList.remove('hidden');
+        }
+
+        function computePowerActivationPatch(data, activatorUid, cardId, targetUid) {
+            if (data.status !== 'bidding' || data.roundSettled) throw new Error('NOT_BIDDING');
+            if (data.activeRoundPower) throw new Error('POWER_ALREADY_ACTIVE');
+
+            const players = { ...(data.players || {}) };
+            const activator = players[activatorUid];
+            if (!activator || activator.cardId !== cardId) throw new Error('INVALID_CARD');
+            if (activator.cardUsed) throw new Error('ALREADY_USED');
+
+            const card = POWER_CARDS[cardId];
+            const now = Date.now();
+            const patch = {
+                players,
+                activeRoundPower: {
+                    cardId: card.id,
+                    cardName: card.name,
+                    cardIcon: card.icon,
+                    playerId: activatorUid,
+                    playerName: activator.name,
+                    activatedAt: now
+                }
+            };
+
+            if (cardId === 'meia_entrada') {
+                patch.halfPricePlayerId = activatorUid;
+            } else if (cardId === 'cadeira_bloqueada') {
+                const target = players[targetUid];
+                if (!target || targetUid === activatorUid) throw new Error('INVALID_TARGET');
+                patch.blockedPlayerId = targetUid;
+                patch.activeRoundPower.targetId = targetUid;
+                patch.activeRoundPower.targetName = target.name;
+            } else if (cardId === 'martelo_relampago') {
+                patch.roundTimerDurationMs = LIGHTNING_TIMER_MS;
+                if (data.timerEndsAt && data.timerEndsAt > now + LIGHTNING_TIMER_MS) {
+                    patch.timerEndsAt = now + LIGHTNING_TIMER_MS;
+                }
+            } else if (cardId === 'corta_lance') {
+                if (!data.currentBid || data.currentBid <= 0) throw new Error('NO_BID_TO_CUT');
+                if (data.previousBid && data.previousBid.amount > 0) {
+                    patch.currentBid = data.previousBid.amount;
+                    patch.highestBidderId = data.previousBid.bidderId;
+                    patch.highestBidderName = data.previousBid.bidderName;
+                    patch.previousBid = null;
+                    patch.timerEndsAt = now + (data.roundTimerDurationMs || BASE_TIMER_MS);
+                } else {
+                    patch.currentBid = 0;
+                    patch.highestBidderId = null;
+                    patch.highestBidderName = null;
+                    patch.previousBid = null;
+                    patch.timerEndsAt = null;
+                }
+            } else if (cardId === 'imposto_familia') {
+                const target = players[targetUid];
+                if (!target || targetUid === activatorUid) throw new Error('INVALID_TARGET');
+                const transfer = Math.min(50, target.coins || 0);
+                if (transfer <= 0) throw new Error('TARGET_NO_COINS');
+                players[targetUid] = { ...target, coins: target.coins - transfer };
+                players[activatorUid] = { ...activator, coins: activator.coins + transfer, cardUsed: true };
+                patch.activeRoundPower.targetId = targetUid;
+                patch.activeRoundPower.targetName = target.name;
+                patch.activeRoundPower.amountTransferred = transfer;
+                return patch;
+            }
+
+            players[activatorUid] = { ...activator, cardUsed: true };
+            return patch;
+        }
+
+        async function activatePowerCard(cardId, targetUid) {
+            if (!roomState || !currentUser) return;
+            unlockAudio();
+
+            try {
+                if (isLocalMode) {
+                    const patch = computePowerActivationPatch(roomState, currentUser.uid, cardId, targetUid);
+                    playPowerCardSound();
+                    handleRoomUpdate({ ...roomState, ...patch });
+                    showToast(`Poder ativado: ${POWER_CARDS[cardId].name}!`, 'success');
+                    return;
+                }
+
+                const roomRef = getRoomDocRef(currentRoomCode);
+                await runTransaction(db, async (tx) => {
+                    const snap = await tx.get(roomRef);
+                    if (!snap.exists()) throw new Error('NO_ROOM');
+                    const patch = computePowerActivationPatch(snap.data(), currentUser.uid, cardId, targetUid);
+                    tx.update(roomRef, patch);
+                });
+
+                playPowerCardSound();
+                showToast(`Poder ativado: ${POWER_CARDS[cardId].name}!`, 'success');
+            } catch (err) {
+                console.error('Erro ao ativar carta:', err);
+                const msgs = {
+                    POWER_ALREADY_ACTIVE: 'Outro jogador foi mais rápido e já ativou uma carta nesta rodada!',
+                    ALREADY_USED: 'Sua carta já foi usada!',
+                    NO_BID_TO_CUT: 'Não há lance para anular no momento.',
+                    TARGET_NO_COINS: 'Este participante não tem moedas para transferir.',
+                    NOT_BIDDING: 'As cartas só podem ser ativadas com a rodada aberta.'
+                };
+                showToast(msgs[err.message] || 'Não foi possível ativar a carta.', 'error');
+            }
+        }
+
+        // ==========================================
+        // 8. LANCES LIVRES, CRONÔMETRO E FINALIZAÇÃO
+        // ==========================================
+        async function placeBid() {
+            if (!roomState || !currentUser) return;
+            if (roomState.status !== 'bidding' || roomState.roundSettled) {
+                showToast('Aguarde o leiloeiro abrir a próxima rodada!', 'info');
+                return;
+            }
+            if (roomState.blockedPlayerId === currentUser.uid) {
+                showToast('🔇 Sua cadeira está bloqueada nesta rodada!', 'error');
+                return;
+            }
+
+            unlockAudio();
+            const me = roomState.players?.[currentUser.uid];
+            if (!me) return;
+
+            const isFifthRound = roomState.round === 5;
+            const limit = getPlayerBidLimit(me, roomState.round);
+
+            if (me.coins <= 0 && !isFifthRound) {
+                showToast('Sem moedas disponíveis.', 'error');
+                return;
+            }
+
+            const minReq = (roomState.currentBid || 0) + 10;
+            const bidValue = selectedBidAmount;
+
+            if (bidValue < minReq) {
+                selectedBidAmount = minReq;
+                updateControlsUI();
+                showToast(`Alguém cobriu! O lance mínimo agora é ${minReq} moedas.`, 'info');
+                return;
+            }
+            if (bidValue > limit) {
+                showToast('Você não tem moedas suficientes para esse lance!', 'error');
+                return;
+            }
+
+            const duration = roomState.roundTimerDurationMs || BASE_TIMER_MS;
+
+            if (isLocalMode) {
+                const now = Date.now();
+                const previousBid = roomState.currentBid > 0
+                    ? {
+                        amount: roomState.currentBid,
+                        bidderId: roomState.highestBidderId,
+                        bidderName: roomState.highestBidderName
+                    }
+                    : null;
+
+                handleRoomUpdate({
+                    ...roomState,
+                    previousBid,
+                    currentBid: bidValue,
+                    highestBidderId: currentUser.uid,
+                    highestBidderName: me.name,
+                    timerEndsAt: now + duration,
+                    lastBidAt: now
+                });
+                return;
+            }
+
+            const btn = document.getElementById('btn-place-bid');
+            btn.disabled = true;
+
+            try {
+                const roomRef = getRoomDocRef(currentRoomCode);
+                await runTransaction(db, async (tx) => {
+                    const snap = await tx.get(roomRef);
+                    if (!snap.exists()) throw new Error('NO_ROOM');
+                    const data = snap.data();
+
+                    if (data.status !== 'bidding' || data.roundSettled) throw new Error('NOT_BIDDING');
+                    if (data.blockedPlayerId === currentUser.uid) throw new Error('BLOCKED');
+                    if (data.timerEndsAt && Date.now() >= data.timerEndsAt) throw new Error('TIME_UP');
+
+                    const player = data.players?.[currentUser.uid];
+                    if (!player) throw new Error('NOT_IN_ROOM');
+
+                    const txFifth = data.round === 5;
+                    const txLimit = getPlayerBidLimit(player, data.round);
+                    if (player.coins <= 0 && !txFifth) throw new Error('ZERO_COINS');
+
+                    const txMin = (data.currentBid || 0) + 10;
+                    if (bidValue < txMin) throw new Error('BID_TOO_LOW');
+                    if (bidValue > txLimit) throw new Error('NO_COINS');
+
+                    const now = Date.now();
+                    const txDuration = data.roundTimerDurationMs || BASE_TIMER_MS;
+                    const previousBid = data.currentBid > 0
+                        ? {
+                            amount: data.currentBid,
+                            bidderId: data.highestBidderId,
+                            bidderName: data.highestBidderName
+                        }
+                        : null;
+
+                    tx.update(roomRef, {
+                        previousBid,
+                        currentBid: bidValue,
+                        highestBidderId: currentUser.uid,
+                        highestBidderName: player.name,
+                        timerEndsAt: now + txDuration,
+                        lastBidAt: now
+                    });
+                });
+            } catch (err) {
+                console.error('Erro ao dar lance:', err);
+                const msgs = {
+                    BID_TOO_LOW: 'Alguém cobriu no mesmo instante! Valor mínimo atualizado.',
+                    ZERO_COINS: 'Sem moedas disponíveis.',
+                    BLOCKED: '🔇 Sua cadeira está bloqueada nesta rodada!',
+                    NO_COINS: 'Você não tem moedas suficientes!',
+                    TIME_UP: 'Tempo esgotado!',
+                    NOT_BIDDING: 'A rodada já foi encerrada.'
+                };
+                showToast(msgs[err.message] || 'Não foi possível registrar o lance.', 'error');
+            } finally {
+                updateControlsUI();
+            }
+        }
+
+        function computeRoundSettlement(data) {
+            const winnerId = data.highestBidderId;
+            const winningBid = data.currentBid || 0;
+            const isSurprise = data.round === 5;
+            const bonus = isSurprise ? 100 : 0;
+            const usedHalfPrice = Boolean(winnerId && data.halfPricePlayerId === winnerId);
+            const chargedAmount = usedHalfPrice
+                ? Math.round((winningBid / 2) / 10) * 10
+                : winningBid;
+
+            const players = { ...(data.players || {}) };
+            let winnerName = data.highestBidderName || 'Ninguém';
+
+            if (winnerId && players[winnerId]) {
+                const oldCoins = players[winnerId].coins || 0;
+                const newCoins = Math.max(0, oldCoins - chargedAmount) + bonus;
+                players[winnerId] = { ...players[winnerId], coins: newCoins };
+                winnerName = players[winnerId].name;
+            }
+
+            const record = {
+                round: data.round,
+                winnerId,
+                winnerName,
+                amount: chargedAmount,
+                originalBid: winningBid,
+                usedHalfPrice,
+                isSurprise,
+                bonus,
+                prizeName: isSurprise
+                    ? 'Prêmio Surpresa (+100 moedas!)'
+                    : (data.secretRoundPrize || '')
+            };
+
+            return {
+                status: 'revealed',
+                roundSettled: true,
+                players,
+                lastWinner: record,
+                history: [...(data.history || []), record]
+            };
+        }
+
+        async function finalizeRound() {
+            if (isFinalizingRound || !roomState || roomState.status !== 'bidding' || roomState.roundSettled) return;
+            isFinalizingRound = true;
+
+            try {
+                if (isLocalMode) {
+                    const patch = computeRoundSettlement(roomState);
+                    handleRoomUpdate({ ...roomState, ...patch });
+                    return;
+                }
+
+                const roomRef = getRoomDocRef(currentRoomCode);
+                await runTransaction(db, async (tx) => {
+                    const snap = await tx.get(roomRef);
+                    if (!snap.exists()) return;
+                    const data = snap.data();
+                    if (data.status !== 'bidding' || data.roundSettled) return;
+                    if (!data.timerEndsAt || Date.now() < data.timerEndsAt) return;
+
+                    const patch = computeRoundSettlement(data);
+                    tx.update(roomRef, patch);
+                });
+            } catch (err) {
+                console.error('Erro ao encerrar rodada:', err);
+            } finally {
+                isFinalizingRound = false;
+            }
+        }
+
+        // ==========================================
+        // 9. CONTROLES DO LEILOEIRO (HOST)
+        // ==========================================
+        async function openNextRound() {
+            if (!roomState || !currentUser || roomState.hostId !== currentUser.uid) return;
+            if (roomState.status !== 'revealed') return;
+            unlockAudio();
+
+            const nextRound = roomState.round + 1;
+            const isSurpriseIntro = nextRound === 5;
+
+            const patch = {
+                round: nextRound,
+                status: isSurpriseIntro ? 'surprise_intro' : 'bidding',
+                roundSettled: false,
+                currentBid: 0,
+                highestBidderId: null,
+                highestBidderName: null,
+                previousBid: null,
+                timerEndsAt: null,
+                roundTimerDurationMs: BASE_TIMER_MS,
+                lastBidAt: null,
+                activeRoundPower: null,
+                blockedPlayerId: null,
+                halfPricePlayerId: null,
+                secretRoundPrize: ''
+            };
+
+            document.getElementById('input-round-prize').value = '';
+
+            if (isLocalMode) {
+                handleRoomUpdate({ ...roomState, ...patch });
+                showToast(
+                    isSurpriseIntro ? '✨ Rodada 5 — Rodada Surpresa anunciada!' : `Rodada ${patch.round} aberta!`,
+                    'success'
+                );
+                return;
+            }
+
+            try {
+                await updateDoc(getRoomDocRef(currentRoomCode), patch);
+            } catch (err) {
+                showToast('Erro ao abrir próxima rodada.', 'error');
+            }
+        }
+
+        async function openSurpriseRoundBidding() {
+            if (!roomState || !currentUser || roomState.hostId !== currentUser.uid) return;
+            if (roomState.status !== 'surprise_intro') return;
+            unlockAudio();
+
+            const patch = {
+                status: 'bidding',
+                roundSettled: false,
+                currentBid: 0,
+                highestBidderId: null,
+                highestBidderName: null,
+                previousBid: null,
+                timerEndsAt: null,
+                roundTimerDurationMs: BASE_TIMER_MS,
+                lastBidAt: null
+            };
+
+            if (isLocalMode) {
+                handleRoomUpdate({ ...roomState, ...patch });
+                showToast('✨ Lances da Rodada Surpresa abertos!', 'success');
+                return;
+            }
+
+            try {
+                await updateDoc(getRoomDocRef(currentRoomCode), patch);
+            } catch (err) {
+                showToast('Erro ao iniciar a Rodada Surpresa.', 'error');
+            }
+        }
+
+        async function saveRoundPrize() {
+            if (!roomState || !currentUser || roomState.hostId !== currentUser.uid) return;
+            const val = document.getElementById('input-round-prize').value.trim();
+
+            if (isLocalMode) {
+                const updatedHistory = [...(roomState.history || [])];
+                if (roomState.status === 'revealed' && updatedHistory.length > 0 && roomState.round !== 5) {
+                    updatedHistory[updatedHistory.length - 1] = {
+                        ...updatedHistory[updatedHistory.length - 1],
+                        prizeName: val
+                    };
+                }
+                handleRoomUpdate({ ...roomState, secretRoundPrize: val, history: updatedHistory });
+                showToast('Prêmio da rodada salvo!', 'success');
+                return;
+            }
+
+            try {
+                const updateObj = { secretRoundPrize: val };
+                if (roomState.status === 'revealed' && roomState.history?.length > 0 && roomState.round !== 5) {
+                    const updatedHistory = [...roomState.history];
+                    updatedHistory[updatedHistory.length - 1] = {
+                        ...updatedHistory[updatedHistory.length - 1],
+                        prizeName: val
+                    };
+                    updateObj.history = updatedHistory;
+                }
+                await updateDoc(getRoomDocRef(currentRoomCode), updateObj);
+                showToast('Prêmio da rodada salvo!', 'success');
+            } catch (err) {
+                showToast('Erro ao salvar prêmio.', 'error');
+            }
+        }
+
+        async function resetGame() {
+            if (!roomState || !currentUser || roomState.hostId !== currentUser.uid) return;
+
+            const resetPlayers = {};
+            Object.entries(roomState.players || {}).forEach(([uid, p]) => {
+                resetPlayers[uid] = { ...p, coins: INITIAL_COINS, cardId: null, cardUsed: false };
+            });
+
+            const patch = {
+                round: 1,
+                status: 'drafting',
+                roundSettled: false,
+                currentBid: 0,
+                highestBidderId: null,
+                highestBidderName: null,
+                previousBid: null,
+                timerEndsAt: null,
+                roundTimerDurationMs: BASE_TIMER_MS,
+                lastBidAt: null,
+                lastWinner: null,
+                cardDeck: createShuffledDeck(),
+                activeRoundPower: null,
+                blockedPlayerId: null,
+                halfPricePlayerId: null,
+                secretRoundPrize: '',
+                players: resetPlayers,
+                history: []
+            };
+
+            document.getElementById('input-round-prize').value = '';
+
+            if (isLocalMode) {
+                handleRoomUpdate({ ...roomState, ...patch });
+                showToast('Jogo reiniciado! Escolha sua nova Carta de Poder.', 'success');
+                return;
+            }
+
+            try {
+                await updateDoc(getRoomDocRef(currentRoomCode), patch);
+                showToast('Jogo reiniciado!', 'success');
+            } catch (err) {
+                showToast('Erro ao reiniciar o jogo.', 'error');
+            }
+        }
+
+        // ==========================================
+        // 10. RENDERIZAÇÃO DA INTERFACE
+        // ==========================================
+        function handleRoomUpdate(data) {
+            roomState = data;
+
+            if (data.lastBidAt && data.lastBidAt !== lastBidAtSeen) {
+                if (lastBidAtSeen !== null) playBidSound();
+                lastBidAtSeen = data.lastBidAt;
+                lastBeepSecond = null;
+            }
+
+            if (data.activeRoundPower?.activatedAt && data.activeRoundPower.activatedAt !== lastPowerAtSeen) {
+                if (lastPowerAtSeen !== null) playPowerCardSound();
+                lastPowerAtSeen = data.activeRoundPower.activatedAt;
+            }
+
+            if (data.status === 'revealed' && lastStatusSeen !== 'revealed') {
+                if (lastStatusSeen !== null) {
+                    playGavelSound();
+                    if (data.lastWinner?.winnerId) {
+                        setTimeout(speakSoldVoice, 120);
+                    }
+                    launchConfetti();
+                    if (data.lastWinner?.isSurprise) {
+                        setTimeout(playSurpriseFanfare, 650);
+                    }
+                }
+            }
+            lastStatusSeen = data.status;
+
+            const minRequired = (data.currentBid || 0) + 10;
+            if (selectedBidAmount < minRequired || data.currentBid === 0) {
+                selectedBidAmount = minRequired;
+            }
+
+            renderDrafting();
+            renderStage();
+            renderChairs();
+            updateControlsUI();
+            renderHostControls();
+            renderHistory();
+            updateTimerUI();
+        }
+
+        function renderDrafting() {
+            const draftSection = document.getElementById('drafting-section');
+            const stageSection = document.getElementById('stage-section');
+            const controlsSection = document.getElementById('player-controls-section');
+
+            if (!roomState || roomState.status !== 'drafting') {
+                draftSection.classList.add('hidden');
+                stageSection.classList.remove('hidden');
+                controlsSection.classList.remove('hidden');
+                return;
+            }
+
+            draftSection.classList.remove('hidden');
+            stageSection.classList.add('hidden');
+            controlsSection.classList.add('hidden');
+
+            const me = roomState.players?.[currentUser?.uid];
+            const deck = roomState.cardDeck || [];
+            const grid = document.getElementById('draft-cards-grid');
+            grid.innerHTML = '';
+
+            deck.forEach((slot) => {
+                const isMine = slot.pickedBy === currentUser?.uid;
+                const isTaken = Boolean(slot.pickedBy);
+                const cardInfo = POWER_CARDS[slot.cardId];
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.disabled = isTaken || Boolean(me?.cardId);
+
+                if (isMine && cardInfo) {
+                    btn.className = 'rounded-2xl p-3 bg-gradient-to-b from-[#E8C67D]/30 to-[#070B19]/90 border-2 border-[#F5DFA0] shadow-[0_0_24px_rgba(232,198,125,0.35)] flex flex-col items-center justify-center text-center min-h-[112px]';
+                    btn.innerHTML = `
+                        <div class="text-2xl mb-1">${cardInfo.icon}</div>
+                        <div class="font-display text-xs font-bold text-[#FFF5D1] leading-tight">${escapeHTML(cardInfo.name)}</div>
+                        <div class="text-[9px] uppercase tracking-wider text-emerald-300 font-extrabold mt-1">Sua Carta</div>
+                    `;
+                } else if (isTaken) {
+                    btn.className = 'rounded-2xl p-3 bg-white/[0.03] border border-white/10 opacity-60 flex flex-col items-center justify-center text-center min-h-[112px] cursor-not-allowed';
+                    btn.innerHTML = `
+                        <div class="text-2xl mb-1">🃏</div>
+                        <div class="text-[10px] font-bold text-slate-400">Escolhida</div>
+                        <div class="text-[10px] text-[#F5DFA0]/85 truncate w-full mt-0.5">${escapeHTML(slot.pickedByName || '')}</div>
+                    `;
+                } else {
+                    btn.className = 'power-card-back rounded-2xl p-3 flex flex-col items-center justify-center text-center min-h-[112px] cursor-pointer';
+                    btn.innerHTML = `
+                        <div class="font-display text-3xl font-black text-gold-gradient mb-1">?</div>
+                        <div class="text-[10px] uppercase tracking-[0.16em] text-[#F5DFA0]/85 font-bold">Carta ${slot.index + 1}</div>
+                    `;
+                    btn.addEventListener('click', () => pickDraftCard(slot.index));
+                }
+
+                grid.appendChild(btn);
+            });
+
+            const preview = document.getElementById('my-drafted-card-preview');
+            if (me?.cardId && POWER_CARDS[me.cardId]) {
+                const c = POWER_CARDS[me.cardId];
+                preview.classList.remove('hidden');
+                document.getElementById('draft-preview-icon').textContent = c.icon;
+                document.getElementById('draft-preview-name').textContent = c.name;
+                document.getElementById('draft-preview-desc').textContent = c.desc;
+            } else {
+                preview.classList.add('hidden');
+            }
+
+            const allPlayers = Object.values(roomState.players || {});
+            const pickedCount = allPlayers.filter(p => Boolean(p.cardId)).length;
+            const allPicked = allPlayers.length > 0 && pickedCount === allPlayers.length;
+
+            document.getElementById('drafting-progress-text').textContent =
+                `${pickedCount} de ${allPlayers.length} participante(s) já escolheram sua carta.`;
+
+            const startBtn = document.getElementById('btn-start-auction-after-draft');
+            const isHost = currentUser && roomState.hostId === currentUser.uid;
+            if (isHost) {
+                startBtn.classList.remove('hidden');
+                startBtn.disabled = !allPicked;
+                startBtn.textContent = allPicked
+                    ? '🎬 Começar Leilão (Rodada 1)'
+                    : `Aguardando cartas (${pickedCount}/${allPlayers.length})...`;
+            } else {
+                startBtn.classList.add('hidden');
+            }
+        }
+
+        function renderStage() {
+            if (!roomState) return;
+
+            document.getElementById('display-round-badge').textContent =
+                roomState.status === 'drafting'
+                    ? 'Sorteio'
+                    : roomState.round === 5
+                        ? 'Rodada 5 • SURPRESA ✨'
+                        : `Rodada ${roomState.round}`;
+
+            const powerBanner = document.getElementById('stage-power-banner');
+            const secretEyeBox = document.getElementById('stage-secret-eye-box');
+            const pwr = roomState.activeRoundPower;
+
+            if (pwr && roomState.status === 'bidding') {
+                powerBanner.classList.remove('hidden');
+                document.getElementById('stage-power-banner-icon').textContent = pwr.cardIcon || '✨';
+                let msg = `${pwr.playerName} ativou ${pwr.cardName}!`;
+                if (pwr.cardId === 'cadeira_bloqueada' && pwr.targetName) {
+                    msg = `${pwr.playerName} bloqueou ${pwr.targetName} nesta rodada!`;
+                } else if (pwr.cardId === 'imposto_familia' && pwr.targetName) {
+                    msg = `${pwr.playerName} cobrou ${pwr.amountTransferred} moedas de ${pwr.targetName}!`;
+                }
+                document.getElementById('stage-power-banner-text').textContent = msg;
+
+                if (pwr.cardId === 'olho_magico' && pwr.playerId === currentUser?.uid) {
+                    secretEyeBox.classList.remove('hidden');
+                    document.getElementById('stage-secret-eye-text').textContent = roomState.round === 5
+                        ? '🎁 Bônus de +100 moedas!'
+                        : roomState.secretRoundPrize
+                            ? `🎁 ${roomState.secretRoundPrize}`
+                            : 'Peça ao leiloeiro para revelar o prêmio no seu ouvido!';
+                } else {
+                    secretEyeBox.classList.add('hidden');
+                }
+            } else {
+                powerBanner.classList.add('hidden');
+                secretEyeBox.classList.add('hidden');
+            }
+
+            const statusPill = document.getElementById('stage-status-pill');
+            const surpriseIntroPanel = document.getElementById('stage-surprise-intro-panel');
+            const biddingPanel = document.getElementById('stage-bidding-panel');
+            const revealedPanel = document.getElementById('stage-revealed-panel');
+            const boxEl = document.getElementById('mystery-box-el');
+            const boxSymbol = document.getElementById('mystery-box-symbol');
+
+            if (roomState.status === 'surprise_intro') {
+                surpriseIntroPanel.classList.remove('hidden');
+                biddingPanel.classList.add('hidden');
+                revealedPanel.classList.add('hidden');
+                boxEl.className = 'mystery-box animate-float-box w-20 h-20 sm:w-24 sm:h-24 rounded-2xl flex items-center justify-center relative border-[#F5DFA0]';
+                boxSymbol.textContent = '?';
+                statusPill.textContent = '✨ RODADA 5 — RODADA SURPRESA! ✨';
+
+                const isHost = currentUser && roomState.hostId === currentUser.uid;
+                document.getElementById('btn-open-surprise-round').classList.toggle('hidden', !isHost);
+                document.getElementById('surprise-waiting-host').classList.toggle('hidden', isHost);
+            } else if (roomState.status === 'revealed') {
+                surpriseIntroPanel.classList.add('hidden');
+                biddingPanel.classList.add('hidden');
+                revealedPanel.classList.remove('hidden');
+                statusPill.textContent = roomState.round === 5
+                    ? 'Rodada 5 • SURPRESA encerrada'
+                    : `Rodada ${roomState.round} encerrada`;
+
+                const win = roomState.lastWinner;
+                const surpriseBanner = document.getElementById('surprise-banner');
+
+                if (win?.isSurprise) {
+                    surpriseBanner.classList.remove('hidden');
+                    boxEl.className = 'mystery-box animate-surprise-open w-20 h-20 sm:w-24 sm:h-24 rounded-2xl flex items-center justify-center relative border-yellow-300';
+                    boxSymbol.textContent = '🎁';
+                } else {
+                    surpriseBanner.classList.add('hidden');
+                    boxEl.className = 'mystery-box w-20 h-20 sm:w-24 sm:h-24 rounded-2xl flex items-center justify-center relative';
+                    boxSymbol.textContent = '🏆';
+                }
+
+                const winnerPlayer = win?.winnerId ? roomState.players?.[win.winnerId] : null;
+                const winnerAvatarEl = document.getElementById('winner-avatar');
+                if (winnerPlayer) {
+                    winnerAvatarEl.classList.remove('hidden');
+                    winnerAvatarEl.innerHTML = renderAvatarHTML(winnerPlayer.avatar, 36, 17, true);
+                } else {
+                    winnerAvatarEl.classList.add('hidden');
+                    winnerAvatarEl.innerHTML = '';
+                }
+
+                document.getElementById('winner-name').textContent = win?.winnerName || '---';
+                const summaryEl = document.getElementById('winner-summary');
+                if (win?.isSurprise) {
+                    summaryEl.textContent = `Recebeu +100 moedas surpresa!`;
+                } else if (win?.usedHalfPrice) {
+                    summaryEl.textContent = `🎟️ Meia-Entrada: pagou ${win.amount} (de ${win.originalBid}) moedas`;
+                } else {
+                    summaryEl.textContent = `Arrematou por ${win?.amount || 0} moedas`;
+                }
+            } else {
+                surpriseIntroPanel.classList.add('hidden');
+                biddingPanel.classList.remove('hidden');
+                revealedPanel.classList.add('hidden');
+                boxEl.className = 'mystery-box animate-float-box w-20 h-20 sm:w-24 sm:h-24 rounded-2xl flex items-center justify-center relative';
+                boxSymbol.textContent = '?';
+
+                statusPill.textContent = roomState.round === 5
+                    ? 'Rodada 5 • SURPRESA ✨ — dê seu lance!'
+                    : roomState.currentBid > 0
+                        ? 'Disputa acirrada — cubra o lance!'
+                        : `Rodada ${roomState.round} aberta — dê o 1º lance!`;
+
+                document.getElementById('stage-bid-value').innerHTML =
+                    `${roomState.currentBid || 0} <span class="text-base font-sans font-bold text-[#E8C67D]">moedas</span>`;
+
+                const bidderPlayer = roomState.highestBidderId ? roomState.players?.[roomState.highestBidderId] : null;
+                const bidderAvatarEl = document.getElementById('stage-bidder-avatar');
+                if (bidderPlayer && roomState.currentBid > 0) {
+                    bidderAvatarEl.classList.remove('hidden');
+                    bidderAvatarEl.innerHTML = renderAvatarHTML(bidderPlayer.avatar, 28, 13, true);
+                } else {
+                    bidderAvatarEl.classList.add('hidden');
+                    bidderAvatarEl.innerHTML = '';
+                }
+
+                document.getElementById('stage-bidder-name').textContent = roomState.highestBidderName
+                    ? `Por: ${roomState.highestBidderName}`
+                    : 'Nenhum lance ainda';
+            }
+        }
+
+        function renderChairs() {
+            const grid = document.getElementById('chairs-grid');
+            if (!roomState || !grid) return;
+
+            const playersBySeat = {};
+            const playersList = Object.values(roomState.players || {});
+            playersList.forEach(p => { playersBySeat[p.seat] = p; });
+
+            document.getElementById('players-count-label').textContent = `${playersList.length}/6 na sala`;
+            grid.innerHTML = '';
+
+            for (let seat = 1; seat <= 6; seat++) {
+                const player = playersBySeat[seat];
+                const isMe = player && player.uid === currentUser?.uid;
+                const isHighest = player && roomState.status === 'bidding' && roomState.highestBidderId === player.uid && roomState.currentBid > 0;
+                const isWinner = player && roomState.status === 'revealed' && roomState.lastWinner?.winnerId === player.uid;
+                const isBlocked = player && roomState.status === 'bidding' && roomState.blockedPlayerId === player.uid;
+                const isZeroLocked = player && player.coins <= 0 && roomState.round !== 5;
+
+                const card = document.createElement('div');
+                card.className = `relative rounded-2xl p-2.5 pt-3.5 flex flex-col items-center text-center border transition-all ${
+                    isHighest || isWinner
+                        ? 'bg-gradient-to-b from-[#E8C67D]/25 to-[#0D1429]/95 border-[#F5DFA0] shadow-[0_0_20px_rgba(232,198,125,0.28)]'
+                        : isMe
+                            ? 'bg-white/[0.07] border-[#E8C67D]/45'
+                            : 'bg-white/[0.03] border-white/10'
+                }`;
+
+                if (player) {
+                    const isHost = player.uid === roomState.hostId;
+                    const paddleHTML = isHighest
+                        ? `<div class="animate-paddle absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#F5DFA0] to-[#C99B3B] text-[#161004] text-[10px] font-black px-2.5 py-0.5 rounded-full shadow-lg whitespace-nowrap tabular-nums">🪙 ${roomState.currentBid}</div>`
+                        : isWinner
+                            ? `<div class="animate-paddle absolute -top-3 left-1/2 -translate-x-1/2 bg-emerald-400 text-emerald-950 text-[10px] font-black px-2.5 py-0.5 rounded-full shadow-lg whitespace-nowrap">🏆 VENCEU</div>`
+                            : '';
+
+                    const badgeHTML = isBlocked
+                        ? `<span class="mt-1 text-[9px] font-bold uppercase px-2 py-0.5 rounded-full bg-rose-950/90 border border-rose-400/50 text-rose-200">🔇 Bloqueado</span>`
+                        : isZeroLocked
+                            ? `<span class="mt-1 text-[9px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-800 border border-white/10 text-slate-400">🔒 Sem moedas</span>`
+                            : '';
+
+                    const mutedStyle = (isBlocked || isZeroLocked) ? 'opacity-45 grayscale' : '';
+
+                    card.innerHTML = `
+                        ${paddleHTML}
+                        <div class="relative mb-1.5 ${mutedStyle}">
+                            ${renderAvatarHTML(player.avatar, 50, 23, isHighest || isWinner)}
+                            ${isHost ? `<span title="Leiloeiro" class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-[#070B19] border border-[#F5DFA0] text-[10px] flex items-center justify-center">👑</span>` : ''}
+                        </div>
+                        <div class="text-xs font-bold text-white truncate w-full">${escapeHTML(player.name)}${isMe ? ' (Você)' : ''}</div>
+                        <div class="text-[11px] font-extrabold text-[#F5DFA0] tabular-nums mt-0.5">🪙 ${player.coins}</div>
+                        ${badgeHTML}
+                    `;
+                } else {
+                    card.innerHTML = `
+                        <div class="w-12 h-12 rounded-full bg-white/[0.03] border border-dashed border-white/15 flex items-center justify-center text-xs text-slate-600 mb-1.5">＋</div>
+                        <div class="text-[11px] font-semibold text-slate-500">Vaga ${seat}</div>
+                        <div class="text-[10px] text-slate-600">Aguardando</div>
+                    `;
+                }
+
+                grid.appendChild(card);
+            }
+        }
+
+        function updateControlsUI() {
+            if (!roomState || !currentUser) return;
+            const me = roomState.players?.[currentUser.uid];
+            const myCoins = me ? me.coins : 0;
+            const round = roomState.round || 1;
+            const isFifthRound = round === 5;
+            const isZeroCoins = myCoins <= 0;
+            const isBlocked = roomState.status === 'bidding' && roomState.blockedPlayerId === currentUser.uid;
+            const maxBid = getPlayerBidLimit(me, round);
+            const minBid = (roomState.currentBid || 0) + 10;
+
+            const cardBtn = document.getElementById('btn-my-power-card');
+            if (me?.cardId && POWER_CARDS[me.cardId]) {
+                const c = POWER_CARDS[me.cardId];
+                const isBidding = roomState.status === 'bidding';
+                const roundHasPower = Boolean(roomState.activeRoundPower);
+                const canUse = isBidding && !me.cardUsed && !roundHasPower;
+
+                cardBtn.classList.remove('hidden');
+                document.getElementById('my-card-icon').textContent = c.icon;
+                document.getElementById('my-card-name').textContent = c.name;
+                document.getElementById('my-card-desc').textContent = c.desc;
+
+                const badge = document.getElementById('my-card-status-badge');
+                if (me.cardUsed) {
+                    cardBtn.className = 'w-full mb-3.5 text-left rounded-2xl p-3 border border-white/10 bg-white/[0.02] opacity-55 flex items-center gap-3 cursor-not-allowed';
+                    badge.textContent = 'USADA';
+                    badge.className = 'text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full shrink-0 bg-slate-800 text-slate-400';
+                } else if (roundHasPower) {
+                    cardBtn.className = 'w-full mb-3.5 text-left rounded-2xl p-3 border border-amber-500/30 bg-white/[0.03] opacity-70 flex items-center gap-3 cursor-not-allowed';
+                    badge.textContent = '1 POR RODADA';
+                    badge.className = 'text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full shrink-0 bg-amber-950/80 text-amber-300 border border-amber-500/30';
+                } else if (canUse) {
+                    cardBtn.className = 'w-full mb-3.5 text-left rounded-2xl p-3 border border-[#F5DFA0]/75 bg-gradient-to-r from-[#E8C67D]/20 via-[#0F172A]/85 to-[#E8C67D]/15 hover:from-[#E8C67D]/30 flex items-center gap-3 cursor-pointer active:scale-[0.98] transition-all';
+                    badge.textContent = 'ATIVAR';
+                    badge.className = 'text-[9px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full shrink-0 bg-[#F5DFA0] text-[#161004]';
+                } else {
+                    cardBtn.className = 'w-full mb-3.5 text-left rounded-2xl p-3 border border-[#E8C67D]/30 bg-white/[0.03] opacity-75 flex items-center gap-3 cursor-not-allowed';
+                    badge.textContent = 'AGUARDANDO';
+                    badge.className = 'text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full shrink-0 bg-white/10 text-slate-300';
+                }
+            } else {
+                cardBtn.classList.add('hidden');
+            }
+
+            document.getElementById('my-coins-display').textContent = myCoins;
+
+            if (selectedBidAmount < minBid) selectedBidAmount = minBid;
+            if (maxBid >= minBid && selectedBidAmount > maxBid) selectedBidAmount = maxBid;
+            document.getElementById('selected-bid-display').textContent = selectedBidAmount;
+
+            const btnMinus = document.getElementById('btn-bid-minus');
+            const btnPlus = document.getElementById('btn-bid-plus');
+            const btnPlace = document.getElementById('btn-place-bid');
+            const btnPlaceText = document.getElementById('btn-place-bid-text');
+            const helper = document.getElementById('bid-helper-text');
+
+            if (roomState.status !== 'bidding') {
+                btnMinus.disabled = true;
+                btnPlus.disabled = true;
+                btnPlace.disabled = true;
+                btnPlaceText.textContent = roomState.status === 'surprise_intro'
+                    ? '✨ RODADA SURPRESA PRESTES A ABRIR'
+                    : 'AGUARDANDO PRÓXIMA RODADA';
+                helper.textContent = roomState.status === 'surprise_intro'
+                    ? 'Nenhum prêmio físico nesta rodada — prepare-se para os lances!'
+                    : 'O leiloeiro abrirá a próxima rodada em breve.';
+                helper.className = 'text-center text-[11px] text-slate-400 font-medium mt-2.5';
+                return;
+            }
+
+            if (isBlocked) {
+                btnMinus.disabled = true;
+                btnPlus.disabled = true;
+                btnPlace.disabled = true;
+                btnPlaceText.textContent = '🔇 CADEIRA BLOQUEADA';
+                helper.textContent = 'Você foi bloqueado por uma Carta de Poder nesta rodada!';
+                helper.className = 'text-center text-[11px] text-rose-300 font-semibold mt-2.5';
+                return;
+            }
+
+            if (isZeroCoins && !isFifthRound) {
+                btnMinus.disabled = true;
+                btnPlus.disabled = true;
+                btnPlace.disabled = true;
+                btnPlaceText.textContent = 'SEM MOEDAS DISPONÍVEIS';
+                helper.textContent = 'Sem moedas disponíveis para esta rodada.';
+                helper.className = 'text-center text-[11px] text-rose-300 font-semibold mt-2.5';
+                return;
+            }
+
+            if (maxBid < minBid) {
+                btnMinus.disabled = true;
+                btnPlus.disabled = true;
+                btnPlace.disabled = true;
+                btnPlaceText.textContent = 'SALDO INSUFICIENTE';
+                helper.textContent = `O lance mínimo agora é ${minBid} moedas.`;
+                helper.className = 'text-center text-[11px] text-amber-300 font-semibold mt-2.5';
+                return;
+            }
+
+            btnMinus.disabled = selectedBidAmount <= minBid;
+            btnPlus.disabled = selectedBidAmount + 10 > maxBid;
+            btnPlace.disabled = false;
+            btnPlaceText.textContent = `DAR LANCE (${selectedBidAmount})`;
+            helper.textContent = 'Lances livres de 10 em 10 moedas.';
+            helper.className = 'text-center text-[11px] text-slate-400 font-medium mt-2.5';
+        }
+
+        function renderHostControls() {
+            const hostSection = document.getElementById('host-controls');
+            const isHost = roomState && currentUser && roomState.hostId === currentUser.uid;
+            if (!isHost || roomState.status === 'drafting') {
+                hostSection.classList.add('hidden');
+                return;
+            }
+
+            hostSection.classList.remove('hidden');
+            const nextBtn = document.getElementById('btn-host-next-round');
+            const localTools = document.getElementById('local-test-tools');
+            localTools.classList.toggle('hidden', !isLocalMode);
+
+            if (roomState.status === 'revealed') {
+                nextBtn.disabled = false;
+                nextBtn.textContent = roomState.round + 1 === 5
+                    ? '✨ Anunciar Rodada 5 (Surpresa!)'
+                    : `➡️ Próxima Rodada (Rodada ${roomState.round + 1})`;
+            } else if (roomState.status === 'surprise_intro') {
+                nextBtn.disabled = true;
+                nextBtn.textContent = '✨ Use o botão no palco para abrir a Rodada 5';
+            } else {
+                const sec = (roomState.roundTimerDurationMs || BASE_TIMER_MS) / 1000;
+                nextBtn.disabled = true;
+                nextBtn.textContent = roomState.currentBid > 0
+                    ? `⏳ Disputa em andamento (${sec}s)...`
+                    : '⏳ Aguardando o 1º lance...';
+            }
+        }
+
+        function renderHistory() {
+            const list = document.getElementById('history-list');
+            if (!list || !roomState) return;
+            const hist = roomState.history || [];
+            if (hist.length === 0) {
+                list.innerHTML = `<p class="text-center text-xs text-slate-400 py-6">Nenhuma rodada encerrada ainda.</p>`;
+                return;
+            }
+            list.innerHTML = [...hist].reverse().map(item => `
+                <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-3 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-[#E8C67D]">Rodada ${item.round}</div>
+                        <div class="text-sm font-bold text-white truncate">${escapeHTML(item.winnerName)}</div>
+                        ${item.prizeName ? `<div class="text-[11px] text-slate-300 truncate">🎁 ${escapeHTML(item.prizeName)}</div>` : ''}
+                    </div>
+                    <div class="text-right shrink-0">
+                        <div class="text-sm font-black text-[#F5DFA0] tabular-nums">🪙 ${item.amount}</div>
+                        ${item.usedHalfPrice ? `<div class="text-[9px] text-emerald-300 font-bold">50% OFF</div>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateTimerUI() {
+            if (!roomState || roomState.status !== 'bidding') return;
+
+            const duration = roomState.roundTimerDurationMs || BASE_TIMER_MS;
+            const timerText = document.getElementById('stage-timer-text');
+            const timerBar = document.getElementById('stage-timer-bar');
+            const timerBox = document.getElementById('timer-box');
+
+            if (!roomState.timerEndsAt) {
+                timerText.textContent = `${(duration / 1000).toFixed(1)}s`;
+                timerText.className = 'text-base sm:text-lg font-extrabold text-[#F5DFA0] tabular-nums';
+                timerBar.style.width = '100%';
+                timerBar.className = 'h-full bg-gradient-to-r from-[#C99B3B] to-[#F5DFA0] rounded-full transition-all duration-100';
+                timerBox.classList.remove('timer-urgent', 'border-rose-500/70');
+                return;
+            }
+
+            const remainingMs = Math.max(0, roomState.timerEndsAt - Date.now());
+            const remainingSec = remainingMs / 1000;
+            const pct = Math.min(100, (remainingMs / duration) * 100);
+
+            timerText.textContent = `${remainingSec.toFixed(1)}s`;
+            timerBar.style.width = `${pct}%`;
+
+            if (remainingSec <= 3 && remainingMs > 0) {
+                timerText.className = 'text-base sm:text-lg font-extrabold text-[#FB7185] tabular-nums';
+                timerBar.className = 'h-full bg-gradient-to-r from-[#E11D48] to-[#FB7185] rounded-full transition-all duration-100';
+                timerBox.classList.add('timer-urgent', 'border-rose-500/70');
+
+                const wholeSec = Math.ceil(remainingSec);
+                if (wholeSec !== lastBeepSecond) {
+                    lastBeepSecond = wholeSec;
+                    playTickSound();
+                }
+            } else {
+                timerText.className = 'text-base sm:text-lg font-extrabold text-[#F5DFA0] tabular-nums';
+                timerBar.className = 'h-full bg-gradient-to-r from-[#C99B3B] to-[#F5DFA0] rounded-full transition-all duration-100';
+                timerBox.classList.remove('timer-urgent', 'border-rose-500/70');
+            }
+
+            if (remainingMs <= 0 && !roomState.roundSettled) {
+                finalizeRound();
+            }
+        }
+
+        // ==========================================
+        // 11. EVENT LISTENERS E INICIALIZAÇÃO
+        // ==========================================
+        // Inicializa o seletor de avatar ANTES de qualquer operação de rede
+        initAvatarPicker();
+
+        document.getElementById('btn-toggle-password').addEventListener('click', (e) => {
+            const input = document.getElementById('input-family-password');
+            if (!input) return;
+            const isHidden = input.type === 'password';
+            input.type = isHidden ? 'text' : 'password';
+            e.currentTarget.textContent = isHidden ? '🙈' : '👁️';
+        });
+
+        document.getElementById('btn-local-test').addEventListener('click', startLocalTestMode);
+        document.getElementById('btn-create-room').addEventListener('click', createOnlineRoom);
+        document.getElementById('btn-join-room').addEventListener('click', joinOnlineRoom);
+        document.getElementById('btn-retry-server').addEventListener('click', initFirebaseBackground);
+
+        document.getElementById('btn-start-auction-after-draft').addEventListener('click', startAuctionAfterDraft);
+        document.getElementById('btn-open-surprise-round').addEventListener('click', openSurpriseRoundBidding);
+        document.getElementById('btn-my-power-card').addEventListener('click', onMyPowerCardClick);
+        document.getElementById('btn-cancel-power-target').addEventListener('click', () => {
+            document.getElementById('modal-power-target').classList.add('hidden');
+        });
+
+        document.getElementById('btn-bid-minus').addEventListener('click', () => {
+            if (!roomState) return;
+            const minBid = (roomState.currentBid || 0) + 10;
+            selectedBidAmount = Math.max(minBid, selectedBidAmount - 10);
+            updateControlsUI();
+        });
+
+        document.getElementById('btn-bid-plus').addEventListener('click', () => {
+            if (!roomState || !currentUser) return;
+            const me = roomState.players?.[currentUser.uid];
+            const maxBid = getPlayerBidLimit(me, roomState.round);
+            selectedBidAmount = Math.min(maxBid, selectedBidAmount + 10);
+            updateControlsUI();
+        });
+
+        document.getElementById('btn-place-bid').addEventListener('click', placeBid);
+        document.getElementById('btn-host-next-round').addEventListener('click', openNextRound);
+        document.getElementById('btn-save-round-prize').addEventListener('click', saveRoundPrize);
+
+        document.getElementById('btn-host-reset').addEventListener('click', () => {
+            openConfirmModal(
+                'Reiniciar Leilão?',
+                'Todos voltarão para 500 moedas e um novo sorteio das 6 Cartas de Poder começará.',
+                resetGame
+            );
+        });
+
+        document.getElementById('btn-leave-room').addEventListener('click', () => {
+            openConfirmModal(
+                'Sair da Sala?',
+                'Você voltará para a tela inicial do Leilão em Família.',
+                leaveRoom
+            );
+        });
+
+        document.getElementById('btn-confirm-cancel').addEventListener('click', closeConfirmModal);
+        document.getElementById('btn-confirm-ok').addEventListener('click', () => {
+            const fn = pendingConfirmAction;
+            closeConfirmModal();
+            if (fn) fn();
+        });
+
+        document.getElementById('btn-open-history').addEventListener('click', () => {
+            document.getElementById('modal-history').classList.remove('hidden');
+        });
+        document.getElementById('btn-close-history').addEventListener('click', () => {
+            document.getElementById('modal-history').classList.add('hidden');
+        });
+
+        document.getElementById('btn-toggle-sound').addEventListener('click', (e) => {
+            soundEnabled = !soundEnabled;
+            e.currentTarget.innerHTML = soundEnabled
+                ? '<span>🔊</span><span class="hidden sm:inline">Som ON</span>'
+                : '<span>🔇</span><span class="hidden sm:inline">Mudo</span>';
+            if (soundEnabled) {
+                unlockAudio();
+                playTone(660, 0.08, 'triangle', 0.1, 0);
+                showToast('Som e voz do leiloeiro ativados!', 'info');
+            } else {
+                if ('speechSynthesis' in window) {
+                    try { window.speechSynthesis.cancel(); } catch (_) {}
+                }
+                showToast('Som e voz silenciados', 'info');
+            }
+        });
+
+        document.getElementById('btn-test-voice').addEventListener('click', () => {
+            unlockAudio();
+            if (!soundEnabled) {
+                soundEnabled = true;
+                document.getElementById('btn-toggle-sound').innerHTML = '<span>🔊</span><span class="hidden sm:inline">Som ON</span>';
+            }
+            playGavelSound();
+            setTimeout(speakSoldVoice, 120);
+            showToast('🗣️ Testando martelo e voz: "VENDIDO!"', 'info');
+        });
+
+        document.getElementById('btn-copy-code').addEventListener('click', () => {
+            if (!currentRoomCode) return;
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = currentRoomCode;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+                showToast(`Código ${currentRoomCode} copiado!`, 'success');
+            } catch (_) {
+                showToast(`Código da sala: ${currentRoomCode}`, 'info');
+            }
+        });
+
+        // Botões de teste exclusivos do Modo Teste Local
+        document.getElementById('btn-test-zero-coins').addEventListener('click', () => {
+            if (!isLocalMode || !roomState || !currentUser) return;
+            const players = { ...roomState.players };
+            if (players[currentUser.uid]) {
+                players[currentUser.uid] = { ...players[currentUser.uid], coins: 0 };
+            }
+            handleRoomUpdate({ ...roomState, players });
+            showToast('Seu saldo foi zerado para teste!', 'info');
+        });
+
+        document.getElementById('btn-test-round-5').addEventListener('click', () => {
+            if (!isLocalMode || !roomState) return;
+            handleRoomUpdate({
+                ...roomState,
+                round: 5,
+                status: 'surprise_intro',
+                roundSettled: false,
+                currentBid: 0,
+                highestBidderId: null,
+                highestBidderName: null,
+                previousBid: null,
+                timerEndsAt: null,
+                roundTimerDurationMs: BASE_TIMER_MS,
+                lastBidAt: null,
+                activeRoundPower: null,
+                blockedPlayerId: null,
+                halfPricePlayerId: null
+            });
+            showToast('✨ Rodada 5 — Rodada Surpresa anunciada!', 'info');
+        });
+
+        // Conecta ao servidor em segundo plano sem travar a interface
+        initFirebaseBackground();
+    </script>
+</body>
+</html>
